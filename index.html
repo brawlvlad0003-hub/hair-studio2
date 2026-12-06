@@ -1,850 +1,3529 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Студия красивых волос — Апрелевка</title>
-<meta name="description" content="Камерная студия Аллы Морозовой в Апрелевке: капсульное наращивание, блонд, окрашивание, стрижки и уход.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Web Development — Создание сайтов</title>
+  <meta name="yandex-verification" content="ВСТАВЬ_СЮДА_КОД_ИЗ_ЯНДЕКСА" />
+  <meta name="description" content="Создаю быстрые и современные сайты на коде и Tilda — от идеи до запуска за 2–7 дней. Адаптация под смартфоны, чистый дизайн и честные цены. Заходите посмотреть работы!" />
+  <meta property="og:title" content="Web Development — Создание сайтов на коде и Tilda" />
+  <meta property="og:description" content="Современные сайты-визитки и лендинги в стиле минимализм. Быстрая загрузка, адаптив под телефоны и расчёт бюджета прямо на сайте." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://web-devstudio.ru/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='10' fill='%230F172A'/%3E%3Cpath d='M13 12L8 18L13 24' stroke='%2360A5FA' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 12L28 18L23 24' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19.5 10.5L16.5 25.5' stroke='%232563EB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Manrope:wght@600..800&family=JetBrains+Mono:wght@400..600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Manrope:wght@600..800&family=JetBrains+Mono:wght@400..600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Manrope:wght@600..800&family=JetBrains+Mono:wght@400..600&display=swap" /></noscript>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #166534;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #991b1b;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 50px -16px rgba(15, 23, 42, 0.14);
+      --container: 1140px;
+      --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-<!-- Мгновенная параллельная предзагрузка всех фото студии -->
-<link rel="preload" as="image" href="photos/hair-result.png" fetchpriority="high">
-<link rel="preload" as="image" href="photos/logo.png" fetchpriority="high">
-<link rel="preload" as="image" href="photos/salon-chair.jpg">
-<link rel="preload" as="image" href="photos/studio-exterior.jpg">
-<link rel="preload" as="image" href="photos/wash-1.jpg">
-<link rel="preload" as="image" href="photos/wash-2.jpg">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --cream:#fbf8f1;--cream2:#f4f1e7;--mint:#e8f0ea;--mint2:#d6e5da;
-  --sage:#a9c4b2;--sage-d:#557566;--sage-dd:#3f5a4d;
-  --ink:#2e3935;--soft:#5d6b65;--line:#e3e8df;--gold:#bfa571;
-  --sh:0 10px 30px rgba(63,90,77,.08);--sh2:0 24px 60px rgba(63,90,77,.16);
-  --r:22px;--ease:cubic-bezier(.22,1,.36,1);
-  --serif:"Cormorant Garamond",Georgia,serif;
-  --sans:"Manrope",-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
-body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--sage-d);outline-offset:3px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em}
-h2{font-size:clamp(32px,4.4vw,46px)}
-section{padding:clamp(64px,9vw,108px) 0}
-.tint{background:var(--mint)}
-.lead{color:var(--soft);max-width:520px;margin-top:10px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--sage-d);color:#fff;font-weight:600;font-size:15px;box-shadow:0 8px 22px rgba(85,117,102,.25);transition:transform .25s var(--ease),background .2s,box-shadow .25s;text-decoration:none}
-.btn:hover{background:var(--sage-dd);transform:translateY(-2px)}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:transparent;color:var(--sage-dd);box-shadow:inset 0 0 0 1.5px var(--sage)}
-.btn.ghost:hover{background:var(--mint)}
-.btn.sm{min-height:42px;padding:0 20px;font-size:14px}
+    ::selection { background: #bfdbfe; color: #0f172a; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-/* Header */
-header{position:sticky;top:0;z-index:40;background:rgba(251,248,241,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-header.on{border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
-.logo{position:relative;width:44px;height:44px;border-radius:13px;overflow:hidden;background:#214536;color:#e9e2ce;font-family:var(--serif);font-weight:600;font-size:19px;display:grid;place-items:center;flex:none}
-.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bt{font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bs{font-size:12px;color:var(--soft)}
-.links{display:flex;gap:30px}
-.links a{color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
-.links a:hover{color:var(--sage-dd)}
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: 'cv11', 'ss03';
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
 
-/* Hero */
-.hero{padding:clamp(34px,5.5vw,72px) 0 clamp(54px,7.5vw,92px)}
-.hg{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,6vw,80px);align-items:center}
-h1{font-size:clamp(42px,6vw,70px)}
-.hd{margin:20px 0 30px;color:var(--soft);font-size:17px;max-width:470px}
-.acts{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft)}
-.facts b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink);font-weight:600;line-height:1.1}
-.hv{position:relative}
-.ph{position:relative;overflow:hidden;background:var(--mint2);display:grid;place-items:center;text-align:center;padding:12px;color:var(--sage-d);font-size:13px}
-.ph::after{content:attr(data-f)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1;transition:transform .8s var(--ease)}
-.hero-ph{aspect-ratio:4/3;border-radius:28px;box-shadow:var(--sh2)}
-.slot{position:absolute;z-index:2;left:-18px;bottom:24px;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;box-shadow:var(--sh);text-align:left;transition:transform .3s var(--ease)}
-.slot:hover{transform:translateY(-3px)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--sage-d);box-shadow:0 0 0 5px var(--mint2);flex:none}
-.slot small{display:block;font-size:12px;color:var(--soft);line-height:1.2}
-.slot b{font-size:14px;line-height:1.2}
+    body {
+      overflow-x: clip;
+      line-height: 1.6;
+    }
 
-.in{animation:in .75s var(--ease) both}
-.in.d{animation-delay:.1s}
-@keyframes in{from{opacity:0;transform:translateY(14px)}}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.rv.on{opacity:1;transform:none}
+    body.modal-open {
+      overflow: hidden;
+    }
 
-/* Features */
-.feat-sec{padding:clamp(44px,6.5vw,76px) 0}
-.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.fc svg{color:var(--sage-d);margin-bottom:12px;flex:none}
-.fc h3{font-size:23px;margin-bottom:6px}
-.fc p{font-size:14.5px;color:var(--soft)}
+    h1, h2, h3, .brand, .btn {
+      font-family: var(--font-display);
+    }
 
-/* Services */
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;padding:10px 19px;border-radius:999px;font-size:14px;font-weight:600;color:var(--soft);background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px var(--mint2);transition:all .22s}
-.tab.on{background:var(--sage-d);color:#fff;box-shadow:none}
-.list{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:6px 28px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;text-align:left;padding:20px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}
-.row .n{font-weight:600;font-size:16.5px;transition:color .2s}
-.row .t{font-size:13.5px;color:var(--soft);margin-top:2px}
-.row .p{font-weight:700;font-size:16px;white-space:nowrap;text-align:right;color:var(--ink)}
-.row .p span{display:block;font-size:12.5px;font-weight:600;color:var(--sage-d);opacity:0;transform:translateX(-6px);transition:all .25s var(--ease)}
-.row:hover .n{color:var(--sage-d)}
-.row:hover .p span{opacity:1;transform:none}
-.m-more-btn{display:none}
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
 
-/* Masters */
-.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.mc{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:28px;display:flex;flex-direction:column;gap:18px;transition:transform .35s var(--ease),box-shadow .35s}
-.mc:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
-.mc-top{display:flex;flex-direction:column;gap:14px}
-.mono{width:58px;height:58px;border-radius:50%;background:var(--mint);color:var(--sage-dd);font-family:var(--serif);font-size:28px;font-weight:600;display:grid;place-items:center;flex:none}
-.mc h3{font-size:29px}
-.role{font-size:13.5px;color:var(--sage-d);font-weight:600;margin-top:2px}
-.bio{font-size:14.5px;color:var(--soft)}
-.dl{font-size:12.5px;color:var(--soft);margin:10px 0 6px}
-.day-grp:first-child .dl{margin-top:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 15px;border-radius:12px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;transition:all .2s}
-.chip:hover{background:var(--mint);box-shadow:inset 0 0 0 1px var(--sage)}
-.chip.on{background:var(--sage-d);color:#fff;box-shadow:none}
-.m-more-days{display:none}
+    .service-price, .calc-total, .step-num, .hero-stat b {
+      font-variant-numeric: tabular-nums;
+    }
 
-/* Gallery */
-.gg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.gi{position:relative;grid-column:span 2;aspect-ratio:1;border-radius:var(--r);overflow:hidden;cursor:zoom-in;padding:0;display:block;width:100%}
-.gi.w{grid-column:span 3;aspect-ratio:4/3}
-.gi .ph{position:absolute;inset:0}
-.gi:hover img{transform:scale(1.04)}
-.gi i{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:34px 18px 14px;font-style:normal;font-size:14px;font-weight:600;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(30,45,38,.58))}
+    a {
+      color: inherit;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
 
-/* Reviews */
-.m-rate{display:none}
-.rg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.rc{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.st{color:var(--gold);letter-spacing:3px;font-size:14px}
-.rc p{font-family:var(--serif);font-size:21px;line-height:1.4;font-weight:500;margin-top:10px}
-.rc footer{display:flex;justify-content:space-between;font-size:13.5px;color:var(--soft)}
-.rc footer b{color:var(--ink)}
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* FAQ (desktop) */
-.fq{max-width:760px;margin:0 auto}
-.fq h2{margin-bottom:26px}
-.fi{border-bottom:1px solid var(--mint2)}
-.fi>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:20px 0;font-weight:600;font-size:16.5px}
-.fi>button::after{content:"+";font-size:26px;font-weight:400;color:var(--sage-d);transition:transform .35s var(--ease)}
-.fi.on>button::after{transform:rotate(45deg)}
-.ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease)}
-.on>.ex{grid-template-rows:1fr}
-.ex>div{overflow:hidden}
-.ex p{padding-bottom:20px;color:var(--soft);font-size:15px}
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-/* Contacts */
-.contacts-sec{padding-top:0}
-.cb{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:var(--mint);border-radius:32px;padding:clamp(28px,5vw,60px)}
-.cb-info p{margin:14px 0 20px;color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{padding:8px 15px;border-radius:999px;background:#fff;font-size:13.5px;font-weight:500}
-.cta{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--sh)}
-.cta h3{font-size:28px}
-.cta p{margin:10px 0 20px;font-size:14.5px;color:var(--soft)}
-.cta .btn{width:100%}
-footer.f{padding:26px 0 34px;font-size:13px;color:var(--soft)}
-footer.f .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .hidden {
+      display: none !important;
+    }
 
-/* Overlays */
-.bd{position:fixed;inset:0;z-index:80;background:rgba(36,52,44,.44);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
-.bd.open{opacity:1;visibility:visible}
-.modal{position:relative;width:100%;max-width:520px;max-height:calc(100dvh - 40px);overflow-y:auto;background:var(--cream);border-radius:28px;padding:26px;box-shadow:var(--sh2);transform:translateY(16px) scale(.98);transition:transform .42s var(--ease)}
-.open .modal{transform:none}
-.grip{display:none;width:44px;height:5px;border-radius:9px;background:var(--mint2);margin:-10px auto 14px}
-.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.mh h3{font-size:30px}
-.x{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;transition:background .2s;display:grid;place-items:center}
-.x:hover{background:var(--mint)}
-.ac{background:#fff;border-radius:18px;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s}
-.ac.on{box-shadow:inset 0 0 0 1.5px var(--sage)}
-.ah{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:15px 16px}
-.ah small{display:block;font-size:12px;color:var(--soft)}
-.ah b{font-size:15px;font-weight:600}
-.ah::after{content:"";width:9px;height:9px;border-right:2px solid var(--sage-d);border-bottom:2px solid var(--sage-d);transform:rotate(45deg);transition:transform .3s var(--ease);flex:none;margin-right:4px}
-.ac.on .ah::after{transform:rotate(-135deg)}
-.ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease)}
-.ac.on .ab{grid-template-rows:1fr}
-.ab>div{overflow:hidden}
-.ab>div>div{padding:0 14px 14px}
-#sl{max-height:230px;overflow-y:auto}
-.op{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:11px 10px;border-radius:12px;font-size:14.5px;transition:background .2s}
-.op:hover{background:var(--cream2)}
-.op.on{background:var(--mint)}
-.op small{display:block;color:var(--soft);font-size:12px}
-.op span{font-weight:700;white-space:nowrap;font-size:13.5px}
-.chips+.chips{margin-top:10px}
-form{display:grid;gap:10px;margin-top:14px}
-input{width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--mint2);background:#fff;font:inherit;font-size:16px;color:var(--ink)}
-input:focus{outline:2px solid var(--sage);border-color:transparent}
-.ok{display:none;text-align:center;padding:10px 0 4px}
-.ok.on{display:block;animation:in .5s var(--ease)}
-.ck{width:68px;height:68px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 16px}
-.ck path{stroke-dasharray:30;stroke-dashoffset:30;animation:dr .55s .2s var(--ease) forwards}
-@keyframes dr{to{stroke-dashoffset:0}}
-.ok h3{font-size:32px}
-.ok>p{color:var(--soft);margin:8px 0 18px;font-size:14.5px}
-.tk{background:#fff;border-radius:18px;padding:4px 16px;margin-bottom:16px;text-align:left}
-.tk div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.tk div:last-child{border:0}
-.tk span:first-child{color:var(--soft)}
-.tk span:last-child{font-weight:600;text-align:right}
-.ok .btn{width:100%}
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-/* Lightbox */
-.lb{background:rgba(28,39,34,.92);padding:0}
-.lbi{position:absolute;inset:68px 64px;display:flex;align-items:center;justify-content:center}
-.lbi img{max-height:100%;max-width:100%;object-fit:contain;border-radius:14px}
-.lbc{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#fff;font-size:14px}
-.lb .x,.nv{position:absolute;background:rgba(255,255,255,.15);color:#fff;box-shadow:none}
-.lb .x{top:16px;right:16px}
-.nv{top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;font-size:20px;display:grid;place-items:center}
-.nv:hover{background:rgba(255,255,255,.28)}
-.pv{left:14px}.nx{right:14px}
+    /* Прогресс-бар прокрутки (100% GPU через transform) */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.55);
+      z-index: 1000;
+      transform: translate3d(-100%, 0, 0);
+      pointer-events: none;
+    }
 
-/* Tablet */
-@media(max-width:960px){
-  .hg,.cb{grid-template-columns:1fr}
-  .mg{grid-template-columns:1fr}
-  .fg{grid-template-columns:1fr 1fr}
-  .links{display:none}
-  .slot{left:14px;bottom:14px}
-}
+    #scroll-progress::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      margin-top: -4.5px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px var(--accent), 0 0 14px 3px rgba(37, 99, 235, 0.55);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
 
-/* ===== MOBILE BOUTIQUE COMPACT MODE ===== */
-@media(max-width:680px){
-  html{scroll-padding-top:64px}
-  .wrap{padding:0 16px}
-  section{padding:32px 0}
-  h2{font-size:27px}
-  .head{margin-bottom:16px;align-items:center}
-  .lead{display:none}
+    #scroll-progress.on::after {
+      opacity: 1;
+    }
 
-  /* Compact Header */
-  .nav{height:58px;gap:10px}
-  .logo{width:36px;height:36px;border-radius:10px;font-size:16px}
-  .bt{font-size:14px}
-  .bs{display:none}
-  .nav .btn.sm{min-height:36px;padding:0 15px;font-size:13px;box-shadow:0 4px 12px rgba(85,117,102,.2)}
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+      contain: layout style;
+    }
 
-  /* Compact First Screen (1 viewport) */
-  .hero{padding:12px 0 24px}
-  .hg{gap:16px}
-  .hv{order:-1}
-  .hero-ph{aspect-ratio:16/10;border-radius:20px;box-shadow:0 14px 32px rgba(63,90,77,.14)}
-  .slot{left:10px;bottom:10px;padding:8px 13px 8px 10px;gap:9px;border-radius:14px}
-  .slot small{font-size:11px}
-  .slot b{font-size:12.5px}
-  .dot{width:8px;height:8px;box-shadow:0 0 0 4px var(--mint2)}
-  h1{font-size:32px;line-height:1.06}
-  .hd{margin:8px 0 16px;font-size:13.5px;line-height:1.45}
-  .acts .btn{width:100%;min-height:46px;font-size:14.5px}
-  .acts .btn.ghost{display:none}
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;font-size:11px;line-height:1.25}
-  .facts b{font-size:20px;margin-bottom:2px}
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 8px 30px -12px rgba(15, 23, 42, 0.16);
+    }
 
-  /* Compact 2x2 Luxury Badges */
-  .feat-sec{padding:18px 0}
-  .fg{grid-template-columns:1fr 1fr;gap:10px}
-  .fc{background:rgba(255,255,255,.78);border-radius:15px;padding:12px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(63,90,77,.05)}
-  .fc svg{width:20px;height:20px;margin:0}
-  .fc h3{font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1.25;margin:0}
-  .fc p{display:none}
+    .header-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-  /* Compact Services + Show All Toggle */
-  .tabs{margin:0 -16px 12px;padding:2px 16px 6px;gap:6px}
-  .tab{padding:8px 14px;font-size:12.5px}
-  .list{padding:2px 16px;border-radius:18px}
-  .row{padding:13px 0;gap:12px}
-  .row .n{font-size:14.5px;line-height:1.25}
-  .row .t{font-size:11.5px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-  .row .p{font-size:13.5px}
-  .row .p span{display:none}
-  .list:not(.expanded) .row.m-extra{display:none}
-  .m-more-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px 0;font-size:13.5px;font-weight:600;color:var(--sage-dd);border-top:1px solid var(--line)}
-  .list.expanded .m-more-btn{display:none}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
 
-  /* ===== CENTERED HORIZONTAL CAROUSELS (Masters, Gallery, Reviews) ===== */
-  .mg,.gg,.rg{
-    display:flex;
-    overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    gap:12px;
-    margin:0 -16px;
-    padding:6px max(9vw, calc(50vw - 190px)) 16px;
-    scroll-padding-inline:max(9vw, calc(50vw - 190px));
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-  }
-  .mg::-webkit-scrollbar,.gg::-webkit-scrollbar,.rg::-webkit-scrollbar{display:none}
+    .brand svg {
+      flex-shrink: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
 
-  /* Masters Cards Centered */
-  .mc{
-    flex:0 0 min(82vw, 380px);
-    width:min(82vw, 380px);
-    scroll-snap-align:center;
-    padding:20px;
-    border-radius:20px;
-    gap:14px;
-  }
-  .mc-top{flex-direction:row;align-items:center;gap:12px}
-  .mono{width:46px;height:46px;font-size:22px}
-  .mc h3{font-size:23px}
-  .role{font-size:12px;line-height:1.3}
-  .bio{display:none}
-  .day-grp.m-day-extra{display:none}
-  .dl{font-size:11.5px;margin:0 0 7px}
-  .chips{gap:6px}
-  .chip{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
-  .m-more-days{display:inline-flex;align-items:center;background:var(--mint);color:var(--sage-dd);box-shadow:none}
+    @media (hover: hover) {
+      .brand:hover svg {
+        transform: rotate(-8deg) scale(1.07);
+      }
+    }
 
-  /* Gallery Cards Centered */
-  .gi,.gi.w{
-    flex:0 0 min(82vw, 380px);
-    width:min(82vw, 380px);
-    scroll-snap-align:center;
-    aspect-ratio:4/3;
-    border-radius:20px;
-    box-shadow:0 10px 26px rgba(63,90,77,.1);
-  }
-  .gi i{padding:26px 16px 12px;font-size:13px}
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
 
-  /* Reviews Cards Centered */
-  .m-rate{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--sage-dd);background:#fff;padding:5px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(63,90,77,.06)}
-  .m-rate span{color:var(--gold)}
-  .rc{
-    flex:0 0 min(82vw, 380px);
-    width:min(82vw, 380px);
-    scroll-snap-align:center;
-    padding:20px;
-    border-radius:20px;
-    gap:14px;
-  }
-  .st{font-size:12px;letter-spacing:2px}
-  .rc p{font-size:17.5px;line-height:1.38;margin-top:6px}
-  .rc footer{font-size:12px}
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
 
-  /* Hide redundant FAQ on mobile */
-  .faq-sec{display:none}
+    nav.desktop-nav a {
+      position: relative;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
 
-  /* Contacts Card — чёткий визуальный отступ от секции Отзывов */
-  .contacts-sec{padding:42px 0 26px}
-  .cb{padding:22px 20px;border-radius:22px;gap:16px;box-shadow:0 10px 28px rgba(63,90,77,.07)}
-  .cb-info h2{font-size:26px}
-  .cb-info p{margin:8px 0 12px;font-size:13px;line-height:1.45}
-  .tags{gap:6px}
-  .tags span{padding:6px 11px;font-size:11.5px}
-  .cta{background:transparent;padding:0;box-shadow:none;border-radius:0}
-  .cta h3,.cta p{display:none}
-  .cta .btn{min-height:46px;font-size:14.5px}
+    nav.desktop-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-out);
+    }
 
-  /* Compact Footer */
-  footer.f{padding:12px 0 calc(20px + env(safe-area-inset-bottom,0px));font-size:11.5px;text-align:center}
-  footer.f .wrap{justify-content:center}
-  .f-sub{display:none}
+    nav.desktop-nav a:hover,
+    nav.desktop-nav a.is-active {
+      color: var(--text);
+    }
 
-  /* Bottom Sheet Modal */
-  .bd{align-items:flex-end;padding:0}
-  .modal{max-width:none;border-radius:26px 26px 0 0;max-height:92dvh;padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .46s var(--ease)}
-  .grip{display:block}
-  .mh h3{font-size:26px}
-  .lbi{inset:60px 12px 68px}
-  .nv{top:auto;bottom:10px;margin:0}
-  .pv{left:16px}.nx{right:16px}
-}
+    nav.desktop-nav a:hover::after,
+    nav.desktop-nav a.is-active::after {
+      transform: scaleX(1);
+    }
 
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-}
-</style>
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 12px;
+      padding: 12px 20px;
+      white-space: nowrap;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.28s ease,
+                  background-color 0.22s ease,
+                  border-color 0.22s ease;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    @media (hover: hover) {
+      .btn-primary:hover {
+        background: #1e293b;
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.34);
+      }
+
+      .btn-accent:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.44);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--text);
+        background: var(--bg-soft);
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.97) !important;
+    }
+
+    /* Бургер с плавным превращением в крестик */
+    .burger-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      color: var(--text);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .burger-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.28s var(--ease-out), opacity 0.2s ease;
+    }
+
+    .burger-btn.open {
+      background: var(--bg-soft);
+      border-color: var(--border-strong);
+    }
+
+    .burger-btn.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .burger-btn.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .burger-btn.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Плавное мобильное меню */
+    .mobile-menu {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s var(--ease-out), border-color 0.25s ease;
+      background: #ffffff;
+      border-bottom: 1px solid transparent;
+    }
+
+    .mobile-menu.open {
+      grid-template-rows: 1fr;
+      border-bottom-color: var(--border);
+      box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.14);
+    }
+
+    .mobile-menu-inner {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 20px;
+      transition: padding 0.3s var(--ease-out);
+    }
+
+    .mobile-menu.open .mobile-menu-inner {
+      padding: 12px 20px 20px;
+    }
+
+    .mobile-menu a {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.18s ease;
+    }
+
+    .mobile-menu a:active {
+      background: var(--bg-soft);
+    }
+
+    .mobile-menu-cta {
+      margin-top: 8px;
+      background: var(--text);
+      color: #ffffff !important;
+      justify-content: center !important;
+      padding: 14px 16px !important;
+      border-radius: 14px !important;
+    }
+
+    /* Секции и заголовки */
+    section {
+      padding: 88px 0;
+      contain: layout style;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .section-soft::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(620px circle at 100% 0%, rgba(96, 165, 250, 0.10), transparent 60%),
+        radial-gradient(520px circle at 0% 100%, rgba(167, 139, 250, 0.08), transparent 60%);
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: inline-block;
+      width: 0;
+      height: 1px;
+      margin-right: 0;
+      vertical-align: middle;
+      background: currentColor;
+      transition: width 0.8s var(--ease-out) 0.2s, margin 0.8s var(--ease-out) 0.2s;
+    }
+
+    .reveal.visible .section-tag::before,
+    .reveal.visible.section-tag::before {
+      width: 26px;
+      margin-right: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    /* Плавные анимации появления при прокрутке (лёгкие, без GPU-блюра) */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0) scale(0.988);
+      transition: opacity 0.65s var(--ease-out),
+                  transform 0.65s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.07s; }
+    .reveal-delay-2 { transition-delay: 0.14s; }
+    .reveal-delay-3 { transition-delay: 0.21s; }
+
+    /* Hero — мгновенный рендер без задержки */
+    .hero {
+      padding: 72px 0 88px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.13) 1px, transparent 1.3px);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 72% 28%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 72% 28%, #000 0%, transparent 78%);
+    }
+
+    /* Лёгкие мягкие сферы без тяжёлого filter: blur(70px) */
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .hero::before {
+      width: 720px;
+      height: 720px;
+      top: -260px;
+      right: -200px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.25) 0%, rgba(96, 165, 250, 0.09) 40%, transparent 70%);
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      width: 600px;
+      height: 600px;
+      bottom: -260px;
+      left: -190px;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.17) 0%, rgba(167, 139, 250, 0.05) 42%, transparent 70%);
+      animation: drift 20s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      to { transform: translate3d(-36px, 28px, 0) scale(1.1); }
+    }
+
+    /* Автопауза анимаций, когда секция вне экрана */
+    .is-offscreen::before,
+    .is-offscreen::after,
+    .is-offscreen .float-chip,
+    .is-offscreen .pulse-dot,
+    .is-offscreen h1 span,
+    .is-offscreen .code-body::after,
+    .is-offscreen .marquee-track {
+      animation-play-state: paused !important;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.72; }
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      display: inline-block;
+      background: linear-gradient(100deg, #2563eb 0%, #60a5fa 35%, #7c3aed 65%, #2563eb 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: shine 7s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: -220% 0; }
+    }
+
+    .hero-text {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero-text-mobile {
+      display: none;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    /* Hero: мини-статистика */
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      max-width: 540px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .hero-stat span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Интерактивная карточка кода в Hero */
+    .code-card-wrap {
+      perspective: 1000px;
+      position: relative;
+    }
+
+    .float-chip {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.2);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      animation: floaty 6s ease-in-out infinite;
+    }
+
+    .float-chip i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .chip-a { top: -16px; right: -6px; }
+    .chip-b { bottom: -18px; left: -16px; animation-delay: -3s; }
+    .chip-b i { background: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+
+    @keyframes floaty {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -7px, 0); }
+    }
+
+    .code-card {
+      background: #0f172a;
+      background-image: linear-gradient(160deg, rgba(96, 165, 250, 0.09), transparent 38%);
+      color: #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid #1e293b;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.25s ease;
+      cursor: default;
+    }
+
+    .code-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(96, 165, 250, 0.16),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      .code-card:hover::after {
+        opacity: 1;
+      }
+
+      .code-card:hover {
+        box-shadow: 0 32px 64px -18px rgba(15, 23, 42, 0.32);
+      }
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .code-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .code-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .code-dots span:nth-child(1) { background: #ef4444; }
+    .code-dots span:nth-child(2) { background: #f59e0b; }
+    .code-dots span:nth-child(3) { background: #10b981; }
+
+    .code-file {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .code-body {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      min-height: 176px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .code-body::after {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      margin-left: 3px;
+      vertical-align: text-bottom;
+      background: #60a5fa;
+      animation: blink 1.1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .c-kw { color: #93c5fd; }
+    .c-str { color: #86efac; }
+    .c-prop { color: #cbd5e1; }
+    .c-val { color: #fde68a; }
+    .c-com { color: #64748b; }
+
+    /* Бегущая строка технологий */
+    .marquee {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      padding: 16px 0;
+      contain: layout style paint;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 38s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .marquee-item::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.55;
+    }
+
+    @keyframes marquee {
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @media (hover: hover) {
+      .marquee:hover .marquee-track {
+        animation-play-state: paused;
+      }
+    }
+
+    /* Обо мне */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stack-item {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      text-align: left;
+      position: relative;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stack-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    @media (hover: hover) {
+      .stack-item:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+    }
+
+    .stack-item-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .stack-item-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stack-detail-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Услуги */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity 0.65s var(--ease-out),
+                  transform 0.35s var(--ease-out),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 18px;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .service-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .service-card:hover .service-icon {
+        background: var(--accent);
+        color: #ffffff;
+        transform: rotate(-6deg) scale(1.1);
+      }
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .service-meta {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .service-price {
+      color: var(--accent);
+    }
+
+    /* Портфолио */
+    .portfolio-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .portfolio-top .section-desc {
+      margin-bottom: 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: #ffffff;
+      position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    @media (hover: hover) {
+      .filter-btn:hover {
+        background: var(--text);
+        color: #ffffff;
+        border-color: var(--text);
+      }
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.65s var(--ease-out),
+                  transform 0.35s var(--ease-out),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--border-strong);
+      }
+
+      .project-card:hover .project-visual svg {
+        transform: scale(1.04);
+      }
+    }
+
+    .project-visual {
+      height: 190px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .project-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1.2px);
+      background-size: 18px 18px;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000, transparent 80%);
+      mask-image: radial-gradient(circle at 50% 50%, #000, transparent 80%);
+    }
+
+    .project-visual svg {
+      width: 100%;
+      height: 100%;
+      max-width: 240px;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .project-body h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .project-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .project-actions .btn {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .carousel-controls {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    .carousel-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .carousel-btn:active {
+      background: var(--bg-soft);
+      transform: scale(0.95);
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: width 0.25s var(--ease-out), background-color 0.25s ease;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--accent);
+    }
+
+    .carousel-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+
+    /* Этапы работы */
+    .steps-tabs-mobile {
+      display: none;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .step-tab-btn {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .step-tab-btn.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Калькулятор */
+    .calc-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .calc-group {
+      margin-bottom: 24px;
+    }
+
+    .calc-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .calc-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .calc-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .calc-opt {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      background: #ffffff;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  border-color 0.2s ease,
+                  background-color 0.2s ease,
+                  color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      .calc-opt:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px) scale(1.03);
+      }
+    }
+
+    .calc-opt.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .calc-summary {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .calc-summary-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .calc-total {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+      transform-origin: left center;
+    }
+
+    .calc-total.bump {
+      animation: bump 0.45s var(--ease-out);
+    }
+
+    @keyframes bump {
+      35% { transform: scale(1.07); color: var(--accent); }
+    }
+
+    .calc-time {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .calc-summary .btn {
+      width: 100%;
+    }
+
+    @media (hover: hover) {
+      .calc-summary .btn:hover {
+        transform: translateY(-2px) scale(1.025);
+      }
+    }
+
+    /* Форма заявки */
+    .contact-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .calc-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      margin-bottom: 24px;
+    }
+
+    .calc-badge-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .calc-badge-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .calc-badge-clear {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-field {
+      margin-bottom: 18px;
+    }
+
+    .form-row .form-field {
+      margin-bottom: 0;
+    }
+
+    .form-field label {
+      display: block;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid #dbe2ea;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text);
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    @media (hover: hover) {
+      .form-field input:hover,
+      .form-field textarea:hover {
+        border-color: #cbd5e1;
+      }
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-field textarea {
+      min-height: 116px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* Чекбокс согласия */
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 20px 0 24px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .consent-row label {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .consent-link {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .consent-link:hover {
+      color: var(--accent-hover);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 14px;
+    }
+
+    @media (hover: hover) {
+      .submit-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .form-alert {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .form-alert.success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .form-alert.error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    #form-success:not(.hidden) { animation: pop 0.5s var(--ease-out); }
+    #form-error:not(.hidden) { animation: shake 0.45s ease; }
+    @keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(6px); } }
+    @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+    /* Подвал */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      padding: 36px 0;
+      contain: layout style;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-policy-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    .footer-policy-btn:hover {
+      color: var(--accent);
+    }
+
+    /* Кнопка «Наверх» с кольцом прогресса */
+    #back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.95);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 16px, 0) scale(0.9);
+      transition: opacity 0.28s ease,
+                  transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.2s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    #back-to-top::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--p, 0) * 1%), rgba(148, 163, 184, 0.22) 0);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+      pointer-events: none;
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (hover: hover) {
+      #back-to-top:hover {
+        background: var(--accent);
+        transform: translate3d(0, -3px, 0) scale(1.08);
+        box-shadow: 0 16px 30px -8px rgba(37, 99, 235, 0.45);
+      }
+    }
+
+    #back-to-top:active {
+      transform: scale(0.94);
+    }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalIn 0.22s var(--ease-out);
+    }
+
+    .modal-box.modal-wide {
+      max-width: 760px;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes sheetIn {
+      from { opacity: 0.4; transform: translate3d(0, 100%, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .modal-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 10px auto 2px;
+      flex-shrink: 0;
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    .modal-content {
+      padding: 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .modal-features {
+      list-style: none;
+      margin: 16px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .modal-features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Юридический текст Политики конфиденциальности */
+    .policy-text h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 20px 0 8px;
+    }
+
+    .policy-text h4:first-child {
+      margin-top: 0;
+    }
+
+    .policy-text p {
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+
+    .policy-text ul {
+      margin: 6px 0 12px 20px;
+    }
+
+    .policy-text li {
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    .policy-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* ===== Локальное свечение строго внутри карточек и вкладок (только ПК) ===== */
+    .project-card,
+    .service-card,
+    .step-card,
+    .about-card,
+    .calc-box,
+    .contact-card,
+    .stack-item,
+    .calc-opt,
+    .filter-btn {
+      position: relative;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .project-card:hover,
+      .service-card:hover,
+      .step-card:hover,
+      .about-card:hover,
+      .calc-box:hover,
+      .contact-card:hover {
+        background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.085), transparent 52%);
+      }
+
+      .stack-item:hover,
+      .calc-opt:hover {
+        background-image: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.14), transparent 65%);
+      }
+
+      .project-card::before,
+      .service-card::before,
+      .step-card::before,
+      .about-card::before,
+      .calc-box::before,
+      .contact-card::before,
+      .stack-item::before,
+      .calc-opt::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        border-radius: inherit;
+        padding: 1.2px;
+        pointer-events: none;
+        background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.85), rgba(124, 58, 237, 0.35) 42%, transparent 72%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .project-card:hover::before,
+      .service-card:hover::before,
+      .step-card:hover::before,
+      .about-card:hover::before,
+      .calc-box:hover::before,
+      .contact-card:hover::before,
+      .stack-item:hover::before,
+      .calc-opt:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* ===== Адаптация: Планшеты ===== */
+    @media (max-width: 980px) {
+      section {
+        padding: 68px 0;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .calc-box {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .float-chip {
+        display: none;
+      }
+    }
+
+    /* ===== Адаптация: Телефоны ===== */
+    @media (max-width: 720px) {
+      section {
+        padding: 52px 0;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .header-inner {
+        height: 60px;
+      }
+
+      .brand {
+        font-size: 15px;
+        gap: 10px;
+      }
+
+      .brand svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      nav.desktop-nav,
+      .header-actions .btn {
+        display: none;
+      }
+
+      .burger-btn {
+        display: flex;
+      }
+
+      /* Hero: сбалансированный первый экран */
+      .hero {
+        padding: 24px 0 42px;
+      }
+
+      .hero::before {
+        width: 420px;
+        height: 420px;
+        top: -150px;
+        right: -130px;
+      }
+
+      .hero::after {
+        width: 360px;
+        height: 360px;
+        bottom: -150px;
+        left: -130px;
+      }
+
+      .hero-grid {
+        gap: 24px;
+      }
+
+      .hero-badge {
+        font-size: 12px;
+        padding: 5px 12px;
+        margin-bottom: 14px;
+      }
+
+      .hero h1 {
+        font-size: clamp(29px, 8.2vw, 36px);
+        line-height: 1.1;
+        margin-bottom: 12px;
+      }
+
+      .hero-text-desktop {
+        display: none;
+      }
+
+      .hero-text-mobile {
+        display: block;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+      }
+
+      .hero-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+        padding: 13px 10px;
+        font-size: 13.5px;
+        border-radius: 13px;
+        min-height: 46px;
+      }
+
+      /* Статистика на телефоне: ровная 3-колоночная карточка */
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 14px 10px;
+        border-top: none;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow-sm);
+        text-align: center;
+      }
+
+      .hero-stat {
+        position: relative;
+      }
+
+      .hero-stat:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: -4px;
+        top: 15%;
+        height: 70%;
+        width: 1px;
+        background: var(--border);
+      }
+
+      .hero-stat b {
+        font-size: 15.5px;
+        margin-bottom: 2px;
+      }
+
+      .hero-stat span {
+        display: block;
+        font-size: 10.5px;
+        line-height: 1.3;
+      }
+
+      /* Карточка кода на телефоне */
+      .code-card-wrap {
+        display: block;
+      }
+
+      .code-card {
+        padding: 16px;
+        border-radius: 18px;
+        box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.24);
+      }
+
+      .code-header {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+      }
+
+      .code-body {
+        font-size: 11.5px;
+        line-height: 1.62;
+        min-height: 148px;
+      }
+
+      /* Бегущая строка */
+      .marquee {
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .marquee-item {
+        font-size: 11.5px;
+        gap: 20px;
+        padding-right: 20px;
+      }
+
+      /* Типографика секций */
+      .section-tag {
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+
+      .section-title {
+        font-size: 26px;
+        margin-bottom: 10px;
+      }
+
+      .section-desc {
+        margin-bottom: 22px;
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+
+      /* Портфолио: плавный свайп с видимой следующей карточкой */
+      .portfolio-top {
+        margin-bottom: 20px;
+        gap: 14px;
+      }
+
+      .filter-bar {
+        width: 100%;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        padding: 8px 15px;
+        font-size: 13px;
+        min-height: 38px;
+      }
+
+      .portfolio-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 18px;
+        gap: 12px;
+        padding: 4px 18px 12px;
+        margin: 0 -18px;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .portfolio-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .project-card {
+        min-width: 86%;
+        scroll-snap-align: start;
+        box-shadow: var(--shadow-sm);
+        border-radius: 20px;
+      }
+
+      .project-visual {
+        height: 160px;
+        padding: 16px;
+      }
+
+      .project-body {
+        padding: 18px;
+      }
+
+      .project-body h3 {
+        font-size: 17px;
+      }
+
+      .project-body p {
+        font-size: 13.5px;
+        margin-bottom: 16px;
+      }
+
+      .project-actions .btn {
+        min-height: 42px;
+        font-size: 13px;
+      }
+
+      .carousel-controls {
+        display: flex;
+      }
+
+      /* Услуги: свайп-лента равной высоты */
+      .services-grid {
+        display: flex;
+        align-items: stretch;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 18px;
+        gap: 12px;
+        padding: 4px 18px 12px;
+        margin: 0 -18px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .services-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .service-card {
+        min-width: 84%;
+        scroll-snap-align: start;
+        padding: 22px;
+        border-radius: 20px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Этапы: iOS-вкладки */
+      .steps-tabs-mobile {
+        display: flex;
+      }
+
+      .steps-grid {
+        display: block;
+      }
+
+      .step-card {
+        display: none;
+        padding: 22px;
+        border-radius: 20px;
+      }
+
+      .step-card.mobile-active {
+        display: block;
+        animation: tabFade 0.26s var(--ease-out);
+      }
+
+      /* Обо мне */
+      .about-grid {
+        gap: 16px;
+      }
+
+      .about-card {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .about-card p {
+        font-size: 14px;
+        line-height: 1.58;
+        margin-bottom: 12px;
+      }
+
+      .stack-grid {
+        gap: 10px;
+      }
+
+      .stack-item {
+        padding: 13px;
+        border-radius: 14px;
+      }
+
+      .stack-item-title {
+        font-size: 13.5px;
+      }
+
+      .stack-item-sub {
+        font-size: 11.5px;
+      }
+
+      .stack-detail-box {
+        margin-top: 10px;
+        padding: 14px;
+        font-size: 13px;
+        border-radius: 14px;
+      }
+
+      /* Калькулятор */
+      .calc-box {
+        padding: 20px;
+        gap: 22px;
+        border-radius: 20px;
+      }
+
+      .calc-options {
+        gap: 8px;
+      }
+
+      .calc-opt {
+        padding: 10px 13px;
+        font-size: 13.5px;
+        min-height: 42px;
+      }
+
+      .calc-summary {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .calc-total {
+        font-size: 28px;
+      }
+
+      .calc-summary .btn {
+        min-height: 48px;
+        font-size: 14.5px;
+      }
+
+      /* Форма */
+      .contact-card {
+        padding: 24px 18px;
+        border-radius: 22px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .form-field {
+        margin-bottom: 14px;
+      }
+
+      .form-field input,
+      .form-field textarea {
+        font-size: 16px;
+        padding: 13px 15px;
+        border-radius: 13px;
+      }
+
+      .consent-row {
+        padding: 13px 14px;
+        margin: 16px 0 20px;
+      }
+
+      .submit-btn {
+        min-height: 50px;
+        font-size: 15px;
+      }
+
+      /* Модальные окна на телефоне — нативная нижняя шторка */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal-box,
+      .modal-box.modal-wide {
+        max-width: 100%;
+        max-height: 90vh;
+        border-radius: 24px 24px 0 0;
+        animation: sheetIn 0.28s var(--ease-out);
+      }
+
+      .modal-handle {
+        display: block;
+      }
+
+      .modal-header {
+        padding: 12px 20px 16px;
+      }
+
+      .modal-content {
+        padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+      }
+
+      /* Подвал и кнопка Наверх */
+      footer {
+        padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      #back-to-top {
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    /* Очень узкие экраны (320px–355px) */
+    @media (max-width: 355px) {
+      .hero-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stat b {
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
+  <div id="scroll-progress"></div>
 
-<header id="hd">
-  <div class="wrap nav">
-    <a href="#" class="brand">
-      <div class="logo">AM<img src="photos/logo.png" alt="AM" loading="eager" decoding="sync" fetchpriority="high" onerror="this.remove()"></div>
+  <!-- Шапка -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#0F172A"/>
+          <path d="M13 12L8 18L13 24" stroke="#60A5FA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 12L28 18L23 24" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19.5 10.5L16.5 25.5" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          Web Development
+          <span class="brand-sub">Создание сайтов</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#portfolio">Работы</a>
+        <a href="#services">Услуги</a>
+        <a href="#process">Этапы</a>
+        <a href="#about">Обо мне</a>
+        <a href="#calculator">Калькулятор</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary">Обсудить проект</a>
+        <button class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-inner">
+        <a href="#portfolio">Работы <span>→</span></a>
+        <a href="#services">Услуги <span>→</span></a>
+        <a href="#process">Этапы <span>→</span></a>
+        <a href="#about">Обо мне <span>→</span></a>
+        <a href="#calculator">Калькулятор <span>→</span></a>
+        <a href="#contact" class="mobile-menu-cta">Обсудить проект</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Главный экран -->
+  <section class="hero" id="hero-section">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
       <div>
-        <div class="bt">Студия красивых волос</div>
-        <div class="bs">Аллы Морозовой · Апрелевка</div>
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Свободен для новых проектов
+        </div>
+        <h1>Создаю чистые и быстрые <span>сайты на коде</span></h1>
+        <p class="hero-text hero-text-desktop">
+          Профессиональная разработка сайтов на HTML, CSS, JavaScript и Tilda. Без лишней воды — современный минимализм, полная адаптация под смартфоны и понятная структура для ваших клиентов.
+        </p>
+        <p class="hero-text-mobile">
+          Сайты на коде и Tilda в стиле чистого минимализма. Быстрая загрузка и идеальный вид на любом экране.
+        </p>
+        <div class="hero-buttons">
+          <a href="#portfolio" class="btn btn-primary">Смотреть работы</a>
+          <a href="#contact" class="btn btn-outline">Заказать сайт</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>2–7 дней</b><span>от идеи до запуска</span></div>
+          <div class="hero-stat"><b>100 / 100</b><span>скорость загрузки</span></div>
+          <div class="hero-stat"><b>Mobile-first</b><span>адаптив под всё</span></div>
+        </div>
       </div>
-    </a>
-    <nav class="links">
-      <a href="#services">Услуги и прайс</a>
-      <a href="#masters">Мастера</a>
-      <a href="#gallery">Студия</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <button class="btn sm" data-book>Записаться</button>
-  </div>
-</header>
 
-<main>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hg">
-      <div class="in">
-        <h1>Искусство бережного преображения волос</h1>
-        <p class="hd">Камерная студия в Апрелевке. Деликатное капсульное наращивание, сложные техники блонда и восстанавливающий уход.</p>
-        <div class="acts">
-          <button class="btn" data-book>Выбрать услугу и время</button>
-          <a href="#services" class="btn ghost">Смотреть прайс</a>
-        </div>
-        <div class="facts">
-          <div><b>0 ₽</b>тест-прядь и консультация</div>
-          <div><b>3 мастера</b>подбор образа</div>
-          <div><b>4.6 ★</b>Яндекс Карты</div>
-        </div>
-      </div>
-      <div class="hv in d">
-        <div class="ph hero-ph" data-f="photos/hair-result.png">
-          <img src="photos/hair-result.png" alt="Результат работы Студии красивых волос" loading="eager" decoding="sync" fetchpriority="high" onerror="this.remove()">
-        </div>
-        <button class="slot" data-slot="ext|Алла|Завтра|10:00">
-          <span class="dot"></span>
-          <span><small>Ближайшее окно · Алла</small><b>Завтра в 10:00</b></span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES -->
-  <section class="tint feat-sec">
-    <div class="wrap fg">
-      <div class="fc rv">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <div>
-          <h3>Незаметные микрокапсулы</h3>
-          <p>Маленькие, гладкие и комфортные в носке капсулы с идеальным подбором среза по структуре и цвету.</p>
-        </div>
-      </div>
-      <div class="fc rv">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>
-        <div>
-          <h3>Чистый и мягкий блонд</h3>
-          <p>Airtouch, Shatush, выход из чёрного и тонирование в мойке с сохранением живого блеска волос.</p>
-        </div>
-      </div>
-      <div class="fc rv">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        <div>
-          <h3>Прозрачный прайс</h3>
-          <p>Бесплатная тест-прядь и понятный расчёт стоимости до начала работы — без неприятных сюрпризов.</p>
-        </div>
-      </div>
-      <div class="fc rv">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-        <div>
-          <h3>Уют и парковка</h3>
-          <p>Светлая студия с парковкой у входа, Wi-Fi и дружелюбной атмосферой — можно даже с маленькой собакой.</p>
+      <div class="code-card-wrap">
+        <div class="float-chip chip-a" aria-hidden="true"><i></i>Адаптив под все экраны</div>
+        <div class="float-chip chip-b" aria-hidden="true"><i></i>Чистый код без лишнего</div>
+        <div class="code-card" id="interactive-code-card">
+          <div class="code-header">
+            <div class="code-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="code-file">studio.config.js</span>
+          </div>
+          <div class="code-body" id="code-body"><span class="c-kw">const</span> <span class="c-prop">project</span> = {
+  <span class="c-prop">style</span>: <span class="c-str">'Студийный минимализм'</span>,
+  <span class="c-prop">stack</span>: [<span class="c-str">'HTML'</span>, <span class="c-str">'CSS'</span>, <span class="c-str">'JS'</span>, <span class="c-str">'Tilda'</span>],
+  <span class="c-prop">responsive</span>: <span class="c-val">true</span>,
+  <span class="c-prop">speed</span>: <span class="c-str">'100 / 100'</span>,
+  <span class="c-com">// От идеи до готовой ссылки</span>
+  <span class="c-prop">launch</span>: () =&gt; <span class="c-str">'Готово к клиентам'</span>
+};</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- Бегущая строка -->
+  <div class="marquee" id="marquee-strip" aria-hidden="true"><div class="marquee-track"><span class="marquee-item">HTML5</span><span class="marquee-item">CSS3</span><span class="marquee-item">JavaScript</span><span class="marquee-item">Tilda</span><span class="marquee-item">Адаптив</span><span class="marquee-item">Быстрая загрузка</span><span class="marquee-item">Формы заявок</span><span class="marquee-item">Чистый дизайн</span><span class="marquee-item">HTML5</span><span class="marquee-item">CSS3</span><span class="marquee-item">JavaScript</span><span class="marquee-item">Tilda</span><span class="marquee-item">Адаптив</span><span class="marquee-item">Быстрая загрузка</span><span class="marquee-item">Формы заявок</span><span class="marquee-item">Чистый дизайн</span></div></div>
+
+  <!-- Портфолио -->
+  <section id="portfolio" class="section-soft">
+    <div class="container">
+      <div class="portfolio-top reveal">
+        <div>
+          <span class="section-tag">01 / Портфолио</span>
+          <h2 class="section-title">Мои работы</h2>
+          <p class="section-desc">Реальные проекты — можно открыть каждый сайт по ссылке и посмотреть вживую.</p>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="business">Услуги</button>
+          <button class="filter-btn" data-filter="beauty">Бьюти</button>
+        </div>
+      </div>
+
+      <div class="portfolio-grid" id="portfolio-grid">
+        <!-- Проект 1: Дом с нуля -->
+        <article class="project-card reveal" data-category="business">
+          <div class="project-visual">
+            <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="200" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+              <path d="M55 82L120 38L185 82" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M72 72V112H168V72" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="108" y="84" width="24" height="28" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+              <line x1="40" y1="112" x2="200" y2="112" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Сайт на коде</span>
+            <h3>Дом с нуля — Ремонт и отделка</h3>
+            <p>Сайт для команды по ремонту и отделке частных домов с понятной подачей услуг и адаптацией под смартфоны.</p>
+            <div class="project-actions">
+              <button class="btn btn-outline" onclick="openProjectModal('dom')">Подробнее</button>
+              <a href="https://brawlvlad0003-hub.github.io/dom-s-nulya/" target="_blank" rel="noopener" class="btn btn-primary">Открыть ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Проект 2: Hair Studio -->
+        <article class="project-card reveal reveal-delay-1" data-category="beauty">
+          <div class="project-visual">
+            <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="200" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+              <path d="M45 95C70 55 100 55 120 78C140 101 170 95 195 55" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M55 108C80 72 108 72 128 92C148 112 174 106 195 72" stroke="#2563EB" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+              <circle cx="176" cy="46" r="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Бьюти-студия</span>
+            <h3>Студия красивых волос</h3>
+            <p>Эстетичный сайт-визитка для студии ухода за волосами с акцентом на стиль, атмосферу и удобную запись.</p>
+            <div class="project-actions">
+              <button class="btn btn-outline" onclick="openProjectModal('hair')">Подробнее</button>
+              <a href="https://brawlvlad0003-hub.github.io/hair-studio/" target="_blank" rel="noopener" class="btn btn-primary">Открыть ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Проект 3: Ice Detailing -->
+        <article class="project-card reveal reveal-delay-2" data-category="business">
+          <div class="project-visual">
+            <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="200" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+              <path d="M52 94H188C188 84 180 78 168 76L148 60H96L76 76C62 78 52 84 52 94Z" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="84" cy="96" r="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+              <circle cx="158" cy="96" r="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+              <path d="M172 42L176 50L184 54L176 58L172 66L168 58L160 54L168 50L172 42Z" fill="#2563EB" opacity="0.25"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Авто-услуги</span>
+            <h3>Ice Detailing</h3>
+            <p>Современный сайт для студии автодетейлинга: строгая подача, чёткие блоки услуг и быстрый переход к заявке.</p>
+            <div class="project-actions">
+              <button class="btn btn-outline" onclick="openProjectModal('ice')">Подробнее</button>
+              <a href="https://brawlvlad0003-hub.github.io/ice-detailing/" target="_blank" rel="noopener" class="btn btn-primary">Открыть ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Управление каруселью на телефонах -->
+      <div class="carousel-controls" id="carousel-controls">
+        <button class="carousel-btn" id="prev-slide" aria-label="Предыдущая работа">←</button>
+        <div class="carousel-dots" id="carousel-dots">
+          <span class="carousel-dot active"></span>
+          <span class="carousel-dot"></span>
+          <span class="carousel-dot"></span>
+          <span class="carousel-counter" id="carousel-counter">1 / 3</span>
+        </div>
+        <button class="carousel-btn" id="next-slide" aria-label="Следующая работа">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги -->
   <section id="services">
-    <div class="wrap">
-      <div class="head rv">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-tag">02 / Услуги</span>
+        <h2 class="section-title">Что можно заказать</h2>
+        <p class="section-desc">Лёгкие и понятные форматы сайтов — выбирайте то, что лучше всего подходит под вашу задачу.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div>
+            <div class="service-icon">01</div>
+            <h3>Сайт-визитка</h3>
+            <p>Компактная страница о вас или вашем бизнесе: услуги, преимущества и удобная форма обратной связи.</p>
+          </div>
+          <div class="service-meta">
+            <span>2–4 дня</span>
+            <span class="service-price">от 3 000 ₽</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div>
+            <div class="service-icon">02</div>
+            <h3>Лендинг на коде</h3>
+            <p>Полноценный одностраничный сайт на HTML/CSS/JS с анимациями, портфолио, калькулятором и отправкой заявок на почту.</p>
+          </div>
+          <div class="service-meta">
+            <span>4–7 дней</span>
+            <span class="service-price">от 6 000 ₽</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div>
+            <div class="service-icon">03</div>
+            <h3>Сайт на Tilda</h3>
+            <p>Аккуратный современный сайт на конструкторе, где вы сами сможете легко обновлять тексты и фотографии.</p>
+          </div>
+          <div class="service-meta">
+            <span>2–5 дней</span>
+            <span class="service-price">от 4 000 ₽</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Этапы работы -->
+  <section id="process" class="section-soft">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-tag">03 / Этапы работы</span>
+        <h2 class="section-title">Как проходит разработка</h2>
+        <p class="section-desc">Простой и прозрачный процесс из трёх шагов — вы всегда видите, на какой стадии проект.</p>
+      </div>
+
+      <div class="steps-tabs-mobile" id="steps-tabs-mobile">
+        <button class="step-tab-btn active" data-step="0">01 · Идея</button>
+        <button class="step-tab-btn" data-step="1">02 · Макет</button>
+        <button class="step-tab-btn" data-step="2">03 · Готово</button>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card mobile-active reveal" data-step-card="0">
+          <div class="step-num">ЭТАП 01</div>
+          <h3>Обсуждение с клиентом</h3>
+          <p>Уточняем цели сайта, разбираем нужные блоки, стиль и примеры, которые вам нравятся.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-1" data-step-card="1">
+          <div class="step-num">ЭТАП 02</div>
+          <h3>Макет и согласование</h3>
+          <p>Собираю структуру и дизайн, отправляю вам на просмотр и при необходимости вношу правки.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-2" data-step-card="2">
+          <div class="step-num">ЭТАП 03</div>
+          <h3>Готовый результат</h3>
+          <p>Верстаю сайт, адаптирую под телефоны, подключаю заявки и помогаю опубликовать в интернете.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Обо мне -->
+  <section id="about">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-tag">04 / Обо мне</span>
+        <h2 class="section-title">Любимое дело, а не просто код</h2>
+        <p class="section-desc">Пробовал много разных направлений и в жизни, и в интернете, но именно создание сайтов затянуло по-настоящему.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <p>
+            Мне нравится превращать идею в аккуратный, работающий инструмент, которым приятно пользоваться с любого устройства — от смартфона до большого монитора.
+          </p>
+          <p>
+            В работе придерживаюсь чистого студийного стиля: ничего лишнего, акцент на вашем предложении, плавная интерактивность и понятный путь клиента до заявки.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <div class="stack-grid" id="stack-grid">
+            <button class="stack-item active" data-detail="Семантическая вёрстка HTML5 и современный CSS3: чистый код, быстрая загрузка и идеальное отображение на телефонах, планшетах и ПК.">
+              <div class="stack-item-title">HTML5 &amp; CSS3</div>
+              <div class="stack-item-sub">Адаптивная вёрстка</div>
+            </button>
+            <button class="stack-item" data-detail="Живой интерфейс на JavaScript: плавные анимации, калькуляторы, модальные окна, фильтры и быстрая отправка заявок с сайта.">
+              <div class="stack-item-title">JavaScript</div>
+              <div class="stack-item-sub">Интерактив и логика</div>
+            </button>
+            <button class="stack-item" data-detail="Быстрый запуск лендингов и визиток на Tilda с аккуратной типографикой и возможностью самостоятельно менять тексты.">
+              <div class="stack-item-title">Tilda</div>
+              <div class="stack-item-sub">Быстрый запуск</div>
+            </button>
+            <button class="stack-item" data-detail="Облачные функции и скрипты на Python для надёжной и безопасной обработки заявок на российских серверах.">
+              <div class="stack-item-title">Python &amp; Облако</div>
+              <div class="stack-item-sub">Скрипты и обработка</div>
+            </button>
+          </div>
+          <div class="stack-detail-box" id="stack-detail-box">
+            Семантическая вёрстка HTML5 и современный CSS3: чистый код, быстрая загрузка и идеальное отображение на телефонах, планшетах и ПК.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Калькулятор -->
+  <section id="calculator" class="section-soft">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-tag">05 / Калькулятор</span>
+        <h2 class="section-title">Рассчитайте примерный бюджет</h2>
+        <p class="section-desc">Выберите тип сайта и нужные дополнения — результат можно сразу перенести в заявку.</p>
+      </div>
+
+      <div class="calc-box reveal reveal-delay-1">
         <div>
-          <h2>Услуги и стоимость</h2>
-          <p class="lead">Нажмите на нужную услугу, чтобы сразу выбрать мастера и удобное время.</p>
+          <div class="calc-group">
+            <span class="calc-label">Тип сайта</span>
+            <div class="calc-options" id="calc-type">
+              <button type="button" class="calc-opt selected" data-name="Сайт-визитка" data-price="3000" data-days="2–4 дня">Сайт-визитка</button>
+              <button type="button" class="calc-opt" data-name="Лендинг на коде" data-price="6000" data-days="4–7 дней">Лендинг на коде</button>
+              <button type="button" class="calc-opt" data-name="Сайт на Tilda" data-price="4000" data-days="2–5 дней">Сайт на Tilda</button>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <span class="calc-label">Дополнительно</span>
+            <div class="calc-options" id="calc-addons">
+              <button type="button" class="calc-opt" data-name="Анимации" data-price="1000">+ Анимации</button>
+              <button type="button" class="calc-opt" data-name="Форма заявок на почту" data-price="1500">+ Форма заявок на почту</button>
+              <button type="button" class="calc-opt" data-name="Калькулятор" data-price="1500">+ Калькулятор</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div class="calc-summary-title">Ориентировочная стоимость</div>
+          <div class="calc-total" id="calc-total">от 3 000 ₽</div>
+          <div class="calc-time" id="calc-time">Срок: 2–4 дня</div>
+          <button type="button" class="btn btn-accent" id="apply-calc-btn">Перенести в заявку ↓</button>
         </div>
       </div>
-      <div class="tabs rv" id="tabs">
-        <button class="tab on" data-c="all">Все (12)</button>
-        <button class="tab" data-c="ext">Наращивание</button>
-        <button class="tab" data-c="color">Окрашивание</button>
-        <button class="tab" data-c="care">Стрижки и уход</button>
-      </div>
-      <div class="list rv" id="list"></div>
     </div>
   </section>
 
-  <!-- MASTERS -->
-  <section id="masters" class="tint">
-    <div class="wrap">
-      <div class="head rv">
+  <!-- Форма связи -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <span class="section-tag">06 / Связь</span>
+        <h2 class="section-title">Обсудить проект</h2>
+        <p class="section-desc" style="margin-bottom: 24px;">
+          Оставьте заявку — мы скоро получим её и свяжемся с вами в ближайшее время.
+        </p>
+
+        <div class="calc-badge hidden" id="calc-badge">
+          <div>
+            <div class="calc-badge-label">Выбрано в калькуляторе</div>
+            <div class="calc-badge-val" id="calc-badge-val"></div>
+          </div>
+          <button type="button" class="calc-badge-clear" id="calc-badge-clear" title="Убрать">×</button>
+        </div>
+
+        <form id="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Ваше имя *</label>
+              <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name" required />
+            </div>
+            <div class="form-field">
+              <label for="contact-input">Телефон, почта или мессенджер *</label>
+              <input type="text" id="contact-input" name="contact" placeholder="Куда вам ответить" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Коротко о задаче</label>
+            <textarea id="message" name="message" placeholder="Расскажите, какой сайт нужен и какие задачи он должен решать"></textarea>
+          </div>
+
+          <!-- Обязательная галочка согласия -->
+          <div class="consent-row">
+            <input type="checkbox" id="privacy-consent" required />
+            <label for="privacy-consent">
+              Я согласен на обработку персональных данных и принимаю
+              <button type="button" class="consent-link" id="open-policy-inline">Политику конфиденциальности</button>.
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
+            <span class="spinner hidden" id="submit-spinner"></span>
+            <span id="submit-text">Отправить заявку</span>
+          </button>
+
+          <div class="form-alert success hidden" id="form-success">
+            <strong>Заявка отправлена!</strong><br />
+            Мы скоро получим вашу заявку и свяжемся с вами в ближайшее время.
+          </div>
+
+          <div class="form-alert error hidden" id="form-error">
+            <strong>Не удалось отправить заявку</strong><br />
+            Проверьте подключение к интернету и попробуйте ещё раз.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">© 2026 Web Development. Все права защищены.</div>
+      <div class="footer-links">
+        <button type="button" class="footer-policy-btn" id="open-policy-footer">Политика конфиденциальности</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Кнопка «Наверх» -->
+  <button type="button" id="back-to-top" aria-label="Наверх" title="Наверх">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Модальное окно: Подробнее о проекте -->
+  <div class="modal-backdrop hidden" id="project-modal">
+    <div class="modal-box">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
         <div>
-          <h2>Наши мастера</h2>
-          <p class="lead">Нажмите на свободное окно, чтобы записаться к выбранному мастеру в пару касаний.</p>
+          <span class="project-cat" id="pm-cat" style="margin-bottom: 2px; display: block;"></span>
+          <h3 id="pm-title"></h3>
         </div>
+        <button type="button" class="modal-close" id="pm-close" aria-label="Закрыть">×</button>
       </div>
-      <div class="mg rv" id="mg"></div>
-    </div>
-  </section>
-
-  <!-- GALLERY -->
-  <section id="gallery">
-    <div class="wrap">
-      <div class="head rv">
-        <div>
-          <h2>Студия и работы</h2>
-          <p class="lead">Светлый зал, бережный уход и результат, которым гордимся.</p>
-        </div>
-      </div>
-      <div class="gg rv" id="gg">
-        <button class="gi w" data-i="0">
-          <div class="ph" data-f="photos/salon-chair.jpg">
-            <img src="photos/salon-chair.jpg" alt="Зал и рабочее место" loading="eager" decoding="async" fetchpriority="high" onerror="this.remove()">
-          </div>
-          <i>Зал и рабочее место</i>
-        </button>
-        <button class="gi w" data-i="1">
-          <div class="ph" data-f="photos/studio-exterior.jpg">
-            <img src="photos/studio-exterior.jpg" alt="Вход в студию и парковка" loading="eager" decoding="async" fetchpriority="high" onerror="this.remove()">
-          </div>
-          <i>Вход в студию и парковка</i>
-        </button>
-        <button class="gi" data-i="2">
-          <div class="ph" data-f="photos/wash-1.jpg">
-            <img src="photos/wash-1.jpg" alt="Тонирование в мойке" loading="eager" decoding="async" onerror="this.remove()">
-          </div>
-          <i>Тонирование в мойке</i>
-        </button>
-        <button class="gi" data-i="3">
-          <div class="ph" data-f="photos/wash-2.jpg">
-            <img src="photos/wash-2.jpg" alt="Бережный уход" loading="eager" decoding="async" onerror="this.remove()">
-          </div>
-          <i>Бережный уход</i>
-        </button>
-        <button class="gi" data-i="4">
-          <div class="ph" data-f="photos/hair-result.png">
-            <img src="photos/hair-result.png" alt="Готовый результат" loading="eager" decoding="async" onerror="this.remove()">
-          </div>
-          <i>Готовый результат</i>
-        </button>
+      <div class="modal-content">
+        <p id="pm-desc"></p>
+        <ul class="modal-features" id="pm-features"></ul>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-primary" id="pm-url" style="width: 100%; min-height: 46px;">Открыть сайт ↗</a>
       </div>
     </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section id="reviews" class="tint">
-    <div class="wrap">
-      <div class="head rv">
-        <div>
-          <h2>Отзывы клиентов</h2>
-          <p class="lead"><span class="st">★★★★★</span>&nbsp; 4.6 на Яндекс Картах</p>
-        </div>
-        <div class="m-rate"><span>★</span> 4.6 · Яндекс</div>
-      </div>
-      <div class="rg rv">
-        <article class="rc">
-          <div><div class="st">★★★★★</div><p>«Приезжаю к Алле уже не первый раз на наращивание и окрашивание: капсулы маленькие и комфортные, результат максимально естественный. В студии уютно и чисто!»</p></div>
-          <footer><b>Елизавета Б</b><span>31 июля</span></footer>
-        </article>
-        <article class="rc">
-          <div><div class="st">★★★★★</div><p>«Огромная благодарность Алле за профессионализм. С первых минут поняла, какой результат нужен, помогла выбрать идеальный срез. Капсулы гладкие и безопасные.»</p></div>
-          <footer><b>Ольга И.</b><span>22 июня</span></footer>
-        </article>
-        <article class="rc">
-          <div><div class="st">★★★★★</div><p>«Прекрасное место и замечательные мастера. Сервис на высшем уровне! Мастер Алла сделала крутое наращивание, великолепно подобрала волосы, причёску и окрашивание.»</p></div>
-          <footer><b>Яна М.</b><span>8 апреля</span></footer>
-        </article>
-        <article class="rc">
-          <div><div class="st">★★★★★</div><p>«Посетила салон впервые накануне юбилея. Мастер Марина помогла подобрать стрижку, цвет и тон волос к лицу и дала много рекомендаций по уходу.»</p></div>
-          <footer><b>Муминова Людмила</b><span>9 мая</span></footer>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ (только для широких экранов) -->
-  <section class="faq-sec">
-    <div class="wrap fq rv">
-      <h2>Частые вопросы</h2>
-      <div class="fi"><button>Как проходит консультация и тест-прядь?</button><div class="ex"><div><p>Мастер оценивает состояние и густоту волос, подбирает идеальный оттенок и структуру среза, при необходимости делает тест-прядь и называет точную стоимость. Консультация бесплатна.</p></div></div></div>
-      <div class="fi"><button>От чего зависит цена окрашивания?</button><div class="ex"><div><p>Итоговая стоимость зависит от длины, густоты и выбранной техники (например, Airtouch, Shatush, блонд или тонирование). Ориентировочные диапазоны указаны прямо в меню процедур.</p></div></div></div>
-      <div class="fi"><button>Можно ли принести свой срез на капсуляцию?</button><div class="ex"><div><p>Да, мы выполняем аккуратную капсуляцию вашего среза — 15 ₽ за прядь. Также можно записаться сразу на полную коррекцию со снятием, капсуляцией и установкой.</p></div></div></div>
-      <div class="fi"><button>Удобно ли добираться и есть ли парковка?</button><div class="ex"><div><p>Студия находится в Апрелевке рядом с ул. Ленина и ул. Февральская. Прямо у входа есть парковка для авто и велопарковка, а внутри — бесплатный Wi-Fi. Можно приходить с собакой до 35 см.</p></div></div></div>
-    </div>
-  </section>
-
-  <!-- CONTACTS -->
-  <section id="contacts" class="contacts-sec">
-    <div class="wrap">
-      <div class="cb rv">
-        <div class="cb-info">
-          <h2>Ждём вас в гости</h2>
-          <p>г. Апрелевка, рядом с ул. Ленина и ул. Февральская.<br>Студия красивых волос Аллы Морозовой.</p>
-          <div class="tags">
-            <span>Wi-Fi</span>
-            <span>Парковка</span>
-            <span>Велопарковка</span>
-            <span>С собаками до 35 см</span>
-          </div>
-        </div>
-        <div class="cta">
-          <h3>Готовы к обновлению?</h3>
-          <p>Выберите услугу и свободное время — подтвердим запись в Telegram или по звонку.</p>
-          <button class="btn" data-book>Записаться онлайн</button>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="f">
-  <div class="wrap">
-    <span>© Студия красивых волос Аллы Морозовой · Апрелевка</span>
-    <span class="f-sub">Наращивание · Окрашивание · Стрижки и уход</span>
   </div>
-</footer>
 
-<!-- LIGHTBOX -->
-<div class="bd lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото">
-  <button class="x" data-close aria-label="Закрыть">✕</button>
-  <button class="nv pv" aria-label="Назад">←</button>
-  <button class="nv nx" aria-label="Вперёд">→</button>
-  <div class="lbi"><img id="lbImg" alt=""></div>
-  <div class="lbc" id="lbCap"></div>
-</div>
+  <!-- Модальное окно: Политика конфиденциальности -->
+  <div class="modal-backdrop hidden" id="policy-modal">
+    <div class="modal-box modal-wide">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3>Политика конфиденциальности</h3>
+        <button type="button" class="modal-close" id="policy-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-content policy-text">
+        <span class="policy-date">Редакция от 06.12.2026</span>
 
-<!-- BOOKING MODAL / MOBILE BOTTOM SHEET -->
-<div class="bd" id="bk" role="dialog" aria-modal="true" aria-label="Онлайн-запись">
-  <div class="modal">
-    <div class="grip"></div>
-    <div id="bf">
-      <div class="mh">
-        <h3>Онлайн-запись</h3>
-        <button class="x" data-close aria-label="Закрыть">✕</button>
+        <h4>1. Общие положения</h4>
+        <p>
+          Настоящая Политика конфиденциальности и обработки персональных данных (далее — «Политика») составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые владельцем данного сайта-портфолио Web Development (далее — «Оператор»).
+        </p>
+        <p>
+          Использование настоящего сайта, а также заполнение и отправка формы обратной связи «Обсудить проект» с проставлением отметки (галочки) о согласии означает безоговорочное согласие Пользователя с настоящей Политикой и указанными в ней условиями обработки его персональных данных. В случае несогласия с этими условиями Пользователь должен воздержаться от отправки персональных данных через формы сайта.
+        </p>
+
+        <h4>2. Перечень обрабатываемых персональных данных</h4>
+        <p>Оператор обрабатывает исключительно те данные, которые Пользователь добровольно и осознанно вводит в форме обратной связи на сайте:</p>
+        <ul>
+          <li>имя (или псевдоним, указанный Пользователем для обращения);</li>
+          <li>контактные данные для обратной связи (номер телефона, адрес электронной почты или иной указанный Пользователем контакт);</li>
+          <li>текстовое описание задачи или проекта, указанное Пользователем;</li>
+          <li>параметры предварительного расчёта, выбранные Пользователем в интерактивном калькуляторе сайта (при условии переноса их в форму заявки).</li>
+        </ul>
+        <p>
+          Сайт не запрашивает и не обрабатывает специальные категории персональных данных (сведения о расовой, национальной принадлежности, политических взглядах, религиозных убеждениях, состоянии здоровья), биометрические данные, а также платёжные реквизиты банковских карт.
+        </p>
+
+        <h4>3. Цели обработки персональных данных</h4>
+        <p>Персональные данные Пользователя обрабатываются исключительно в следующих целях:</p>
+        <ul>
+          <li>установление обратной связи с Пользователем по оставленной заявке;</li>
+          <li>обсуждение деталей, сроков и ориентировочной стоимости разработки веб-сайтов и сопутствующих услуг;</li>
+          <li>направление Пользователю ответов на его запросы и предварительных предложений.</li>
+        </ul>
+
+        <h4>4. Порядок сбора, передачи, хранения и защиты данных</h4>
+        <p>
+          Сбор, обработка и хранение персональных данных из формы обратной связи осуществляются по защищённому протоколу HTTPS исключительно на территории Российской Федерации — через российский облачный сервис (Yandex Cloud, дата-центры в РФ) с последующим направлением уведомления на рабочую электронную почту Оператора в сервисе Яндекс Почта. Трансграничная передача персональных данных не осуществляется.
+        </p>
+        <p>
+          Оператор не продаёт, не обменивает и не передаёт персональные данные Пользователей третьим лицам, за исключением случаев, прямо предусмотренных действующим законодательством Российской Федерации, а также технической передачи сообщения в рамках инфраструктуры российских облачных и почтовых сервисов Яндекса.
+        </p>
+        <p>
+          Сайт не использует сторонние рекламные трекеры и не осуществляет скрытый сбор персональных данных без ведома Пользователя. Персональные данные хранятся не дольше, чем этого требуют цели их обработки (до завершения переписки по проекту или до момента отзыва согласия Пользователем).
+        </p>
+
+        <h4>5. Права Пользователя и контакты Оператора</h4>
+        <p>Пользователь имеет право в любой момент:</p>
+        <ul>
+          <li>получить информацию, касающуюся обработки его персональных данных;</li>
+          <li>потребовать уточнения, блокирования или полного удаления (уничтожения) своих персональных данных;</li>
+          <li>отозвать ранее данное согласие на обработку персональных данных.</li>
+        </ul>
+        <p>
+          Для реализации указанных прав или по любым вопросам, связанным с обработкой персональных данных, Пользователь может направить обращение Оператору на электронную почту <strong>webdev.leads@yandex.ru</strong>.
+        </p>
+
+        <h4>6. Заключительные положения</h4>
+        <p>
+          Настоящая Политика действует бессрочно до замены её новой версией. Оператор вправе вносить изменения в настоящую Политику без предварительного уведомления Пользователей. Актуальная версия Политики всегда находится в свободном доступе на данной странице сайта по ссылке «Политика конфиденциальности» в нижней части (подвале) сайта.
+        </p>
       </div>
-      <div class="ac" id="a1">
-        <button class="ah" data-acc="a1"><span><small>Услуга</small><b id="l1"></b></span></button>
-        <div class="ab"><div><div id="sl"></div></div></div>
-      </div>
-      <div class="ac" id="a2">
-        <button class="ah" data-acc="a2"><span><small>Мастер</small><b id="l2"></b></span></button>
-        <div class="ab"><div><div class="chips" id="mc"></div></div></div>
-      </div>
-      <div class="ac" id="a3">
-        <button class="ah" data-acc="a3"><span><small>Дата и время</small><b id="l3"></b></span></button>
-        <div class="ab"><div><div><div class="chips" id="dc"></div><div class="chips" id="tc"></div></div></div></div>
-      </div>
-      <form id="fm">
-        <input id="nm" placeholder="Ваше имя" autocomplete="name" required>
-        <input id="ph" placeholder="Телефон или @telegram" autocomplete="tel" required>
-        <button class="btn" type="submit">Подтвердить запись</button>
-      </form>
-    </div>
-    <div class="ok" id="ok">
-      <div class="ck">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#557566" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-      </div>
-      <h3>Заявка отправлена</h3>
-      <p id="hi"></p>
-      <div class="tk" id="tk"></div>
-      <button class="btn" data-close>Отлично, спасибо</button>
     </div>
   </div>
-</div>
 
-<script>
-const S=[
-  ["ext","ext","Наращивание волос","от 6 000 ₽","Консультация и тест-прядь бесплатно"],
-  ["corr","ext","Коррекция волос","8 000 ₽","Снятие, капсуляция и установка"],
-  ["caps","ext","Капсуляция волос","15 ₽ / прядь","Подготовка вашего среза"],
-  ["air","color","Контуринг Airtouch / Shatush","10 000 – 13 000 ₽","Средние 10 000 · Длинные 11 000 · Оч. длинные 13 000"],
-  ["blond","color","Блондирование","7 500 – 15 000 ₽","Короткие 7 500 · Средние 9 000 · Длинные 14 000"],
-  ["black","color","Выход из чёрного","10 000 ₽","Удаление пигмента, тонирование, уход"],
-  ["meli","color","Мелирование","6 000 – 11 000 ₽","Короткие 6 000 · Средние 8 000 · Длинные 10 000"],
-  ["tone1","color","Окрашивание в один тон","3 700 – 5 500 ₽","Короткие 3 700 · Средние 4 500 · Длинные 5 000"],
-  ["roots","color","Окрашивание корней","3 000 ₽","До 2 см"],
-  ["wt","color","Тонирование в мойке","3 400 – 5 500 ₽","Короткие 3 400 · Средние 4 500 · Длинные 5 000"],
-  ["cut","care","Стрижка волос","1 800 – 2 500 ₽","Короткие 1 800 · Средние 2 300 · Длинные 2 500"],
-  ["perm","care","Хим. завивка","3 000 ₽","Стойкий объём и завиток"]
-].map(a=>({id:a[0],cat:a[1],name:a[2],price:a[3],note:a[4]}));
+  <script>
+    /* Адрес российской облачной функции Yandex Cloud */
+    const YANDEX_FUNCTION_URL = 'https://functions.yandexcloud.net/d4eb2omrbifh0j5egk4n';
 
-const M=[
-  {name:"Алла",role:"Основатель · Наращивание и цвет",bio:"Специализируется на незаметном микрокапсульном наращивании, подборе срезов и бережном блонде.",srv:"ext",days:{"Завтра":["10:00","15:00","17:00"],"Суббота":["14:00","18:00"],"Воскресенье":["11:00","14:30"]}},
-  {name:"Анастасия",role:"Колорист · Блонд и тонирование",bio:"Работает в техниках Airtouch, Shatush и мягком тонировании с акцентом на естественные переходы.",srv:"air",days:{"Завтра":["11:00","14:00","16:30"],"Суббота":["11:30","15:00"]}},
-  {name:"Марина",role:"Стилист · Стрижки и образ",bio:"Подбирает форму стрижки и оттенок под черты лица, даёт понятные рекомендации по домашнему уходу.",srv:"cut",days:{"Завтра":["10:30","15:00"],"Суббота":["10:00","13:00","16:00"],"Воскресенье":["12:00","17:30"]}}
-];
+    const prefersFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const G=[
-  ["salon-chair.jpg","Зал и рабочее место"],
-  ["studio-exterior.jpg","Вход в студию и парковка"],
-  ["wash-1.jpg","Тонирование в мойке"],
-  ["wash-2.jpg","Бережный уход"],
-  ["hair-result.png","Готовый результат"]
-];
+    /* Оптимизированная прокрутка: кэш высоты + синхронизация с requestAnimationFrame */
+    const progressBar = document.getElementById('scroll-progress');
+    const backToTopBtn = document.getElementById('back-to-top');
+    const headerEl = document.querySelector('header');
+    const navLinks = [...document.querySelectorAll('nav.desktop-nav a[href^="#"]')];
 
-/* Прогрев и декодирование всех изображений в память сразу при старте */
-const IMG_CACHE={};
-["logo.png","hair-result.png","salon-chair.jpg","studio-exterior.jpg","wash-1.jpg","wash-2.jpg"].forEach(f=>{
-  const im=new Image();
-  im.decoding="async";
-  im.src="photos/"+f;
-  if(im.decode) im.decode().catch(()=>{});
-  IMG_CACHE[f]=im;
-});
+    let maxScrollHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    let scrollScheduled = false;
 
-const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
-let cat="all",mobileExpanded=false,sv="ext",ms=M[0].name,sd=Object.keys(M[0].days)[0],st=M[0].days[sd][0],lastFocus;
-function lock(b){document.body.style.overflow=b?"hidden":""}
+    function recalcDocHeight() {
+      maxScrollHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    }
 
-/* Services */
-function drawList(){
-  const items=S.filter(s=>cat=="all"||s.cat==cat);
-  const needToggle=cat=="all"&&items.length>5;
-  $("list").classList.toggle("expanded",!needToggle||mobileExpanded);
-  $("list").innerHTML=items.map((s,i)=>
-    `<button class="row${needToggle&&i>=5?" m-extra":""}" data-s="${s.id}">`+
-    `<div><div class="n">${s.name}</div><div class="t">${s.note}</div></div>`+
-    `<div class="p">${s.price}<span>Выбрать</span></div></button>`
-  ).join("")+(needToggle?`<button type="button" class="m-more-btn" id="moreSrv">Показать все ${items.length} услуг ↓</button>`:"");
-}
-$("tabs").onclick=e=>{
-  const t=e.target.closest(".tab");if(!t)return;
-  $$(".tab").forEach(x=>x.classList.toggle("on",x==t));
-  cat=t.dataset.c;
-  drawList();
-};
-$("list").onclick=e=>{
-  if(e.target.closest("#moreSrv")){mobileExpanded=true;$("list").classList.add("expanded");return}
-  const r=e.target.closest(".row");if(r)openBook(r.dataset.s);
-};
+    function updateScrollUI() {
+      scrollScheduled = false;
+      const scrollTop = window.scrollY;
+      const percent = Math.min(100, Math.max(0, (scrollTop / maxScrollHeight) * 100));
 
-/* Masters */
-$("mg").innerHTML=M.map(m=>
-  `<article class="mc">`+
-  `<div class="mc-top"><div class="mono">${m.name[0]}</div><div><h3>${m.name}</h3><div class="role">${m.role}</div></div></div>`+
-  `<p class="bio">${m.bio}</p>`+
-  `<div>`+
-  Object.entries(m.days).map(([d,t],idx)=>
-    `<div class="day-grp${idx>0?" m-day-extra":""}"><div class="dl">${d}</div><div class="chips">`+
-    t.map(x=>`<button class="chip" data-slot="${m.srv}|${m.name}|${d}|${x}">${x}</button>`).join("")+
-    (idx===0?`<button class="chip m-more-days" data-master="${m.srv}|${m.name}">Ещё дни →</button>`:"")+
-    `</div></div>`
-  ).join("")+
-  `</div></article>`
-).join("");
+      if (progressBar) {
+        progressBar.style.transform = `translate3d(${(percent - 100).toFixed(2)}%, 0, 0)`;
+        progressBar.classList.toggle('on', scrollTop > 4);
+      }
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle('visible', scrollTop > 420);
+        backToTopBtn.style.setProperty('--p', percent.toFixed(1));
+      }
+      if (headerEl) {
+        headerEl.classList.toggle('scrolled', scrollTop > 8);
+      }
+      if (scrollTop < 200) {
+        navLinks.forEach(l => l.classList.remove('is-active'));
+      }
+    }
 
-/* Lightbox (мгновенное переключение без задержек) */
-let li=0,tx=0;
-function showPhoto(i){
-  li=(i+G.length)%G.length;
-  const im=$("lbImg");
-  im.src="photos/"+G[li][0];
-  im.alt=G[li][1];
-  $("lbCap").textContent=G[li][1]+" · "+(li+1)+" / "+G.length;
-}
-function openLb(i){lastFocus=document.activeElement;showPhoto(i);$("lb").classList.add("open");lock(1)}
-$("gg").onclick=e=>{const b=e.target.closest(".gi");if(b)openLb(+b.dataset.i)};
-$("lb").querySelector(".pv").onclick=()=>showPhoto(li-1);
-$("lb").querySelector(".nx").onclick=()=>showPhoto(li+1);
-$("lb").ontouchstart=e=>tx=e.touches[0].clientX;
-$("lb").ontouchend=e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)showPhoto(li+(d<0?1:-1))};
-$("lb").onclick=e=>{if(e.target==$("lb")||e.target.classList.contains("lbi"))closeAll()};
+    function onScroll() {
+      if (!scrollScheduled) {
+        scrollScheduled = true;
+        requestAnimationFrame(updateScrollUI);
+      }
+    }
 
-/* FAQ */
-$$(".fi>button").forEach(b=>b.onclick=()=>{
-  const it=b.parentNode,o=it.classList.contains("on");
-  $$(".fi").forEach(x=>x.classList.remove("on"));
-  if(!o)it.classList.add("on");
-});
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      recalcDocHeight();
+      onScroll();
+    }, { passive: true });
 
-/* Booking */
-function acc(id){["a1","a2","a3"].forEach(a=>$(a).classList.toggle("on",a==id&&!$(a).classList.contains("on")))}
-function closeAcc(){["a1","a2","a3"].forEach(a=>$(a).classList.remove("on"))}
-function drawBook(){
-  const s=S.find(x=>x.id==sv)||S[0],m=M.find(x=>x.name==ms)||M[0],days=Object.keys(m.days);
-  if(!days.includes(sd))sd=days[0];
-  if(!m.days[sd].includes(st))st=m.days[sd][0];
-  $("l1").textContent=s.name+" — "+s.price;
-  $("l2").textContent=ms;
-  $("l3").textContent=sd+", "+st;
-  $("sl").innerHTML=S.map(x=>`<button type="button" class="op${x.id==sv?" on":""}" data-v="s:${x.id}"><div>${x.name}<small>${x.note}</small></div><span>${x.price}</span></button>`).join("");
-  $("mc").innerHTML=M.map(x=>`<button type="button" class="chip${x.name==ms?" on":""}" data-v="m:${x.name}">${x.name}</button>`).join("");
-  $("dc").innerHTML=days.map(d=>`<button type="button" class="chip${d==sd?" on":""}" data-v="d:${d}">${d}</button>`).join("");
-  $("tc").innerHTML=m.days[sd].map(t=>`<button type="button" class="chip${t==st?" on":""}" data-v="t:${t}">${t}</button>`).join("");
-}
-function openBook(s,m,d,t,expandTime=false){
-  lastFocus=document.activeElement;
-  if(s)sv=s;
-  if(m){ms=m;if(d)sd=d;if(t)st=t}
-  $("bf").style.display="block";
-  $("ok").classList.remove("on");
-  closeAcc();
-  drawBook();
-  if(expandTime)acc("a3");
-  $("bk").classList.add("open");
-  lock(1);
-}
-$("bk").onclick=e=>{
-  if(e.target==$("bk"))return closeAll();
-  const a=e.target.closest("[data-acc]");if(a)return acc(a.dataset.acc);
-  const v=e.target.closest("[data-v]");if(!v)return;
-  const[k,x]=[v.dataset.v.slice(0,1),v.dataset.v.slice(2)];
-  if(k=="s"){sv=x;drawBook();closeAcc()}
-  if(k=="m"){ms=x;drawBook();closeAcc()}
-  if(k=="d"){sd=x;drawBook()}
-  if(k=="t"){st=x;drawBook();closeAcc()}
-};
-$("fm").onsubmit=e=>{
-  e.preventDefault();
-  const s=S.find(x=>x.id==sv)||S[0];
-  $("hi").textContent=$("nm").value.trim()+", мы получили вашу заявку и скоро подтвердим запись.";
-  $("tk").innerHTML=[["Услуга",s.name],["Стоимость",s.price],["Мастер",ms],["Время",sd+", "+st],["Контакт",$("ph").value.trim()]].map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
-  $("bf").style.display="none";
-  $("ok").classList.add("on");
-  $("bk").querySelector(".modal").scrollTop=0;
-  e.target.reset();
-};
-function closeAll(){
-  $("bk").classList.remove("open");
-  $("lb").classList.remove("open");
-  lock(0);
-  if(lastFocus&&lastFocus.focus)lastFocus.focus();
-}
-document.addEventListener("click",e=>{
-  if(e.target.closest("[data-close]"))return closeAll();
-  if(e.target.closest("[data-book]"))return openBook();
-  const p=e.target.closest("[data-slot]");
-  if(p){const a=p.dataset.slot.split("|");return openBook(a[0],a[1],a[2],a[3])}
-  const m=e.target.closest("[data-master]");
-  if(m){const a=m.dataset.master.split("|");return openBook(a[0],a[1],null,null,true)}
-});
-document.addEventListener("keydown",e=>{
-  if(e.key=="Escape")closeAll();
-  if($("lb").classList.contains("open")){
-    if(e.key=="ArrowLeft")showPhoto(li-1);
-    if(e.key=="ArrowRight")showPhoto(li+1);
-  }
-});
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(recalcDocHeight).observe(document.body);
+    }
+    updateScrollUI();
 
-/* Header + Reveal */
-addEventListener("scroll",()=>$("hd").classList.toggle("on",scrollY>10),{passive:true});
-const rv=$$(".rv");
-if("IntersectionObserver"in window){
-  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.06});
-  rv.forEach(x=>io.observe(x));
-}else rv.forEach(x=>x.classList.add("on"));
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
-drawList();
-</script>
+    /* Автопауза анимаций Hero и бегущей строки, когда они скрыты за экраном */
+    const heroSection = document.getElementById('hero-section');
+    const marqueeStrip = document.getElementById('marquee-strip');
+    if ('IntersectionObserver' in window) {
+      const pauseObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+        });
+      }, { rootMargin: '100px 0px' });
+
+      if (heroSection) pauseObserver.observe(heroSection);
+      if (marqueeStrip) pauseObserver.observe(marqueeStrip);
+    }
+
+    /* Эффект живой печати кода в карточке Hero (без принудительного reflow) */
+    const codeBodyEl = document.getElementById('code-body');
+    if (codeBodyEl && !prefersReducedMotion) {
+      const codeSegments = [
+        { text: 'const', cls: 'c-kw' },
+        { text: ' ' },
+        { text: 'project', cls: 'c-prop' },
+        { text: ' = {\n  ' },
+        { text: 'style', cls: 'c-prop' },
+        { text: ': ' },
+        { text: "'Студийный минимализм'", cls: 'c-str' },
+        { text: ',\n  ' },
+        { text: 'stack', cls: 'c-prop' },
+        { text: ': [' },
+        { text: "'HTML'", cls: 'c-str' },
+        { text: ', ' },
+        { text: "'CSS'", cls: 'c-str' },
+        { text: ', ' },
+        { text: "'JS'", cls: 'c-str' },
+        { text: ', ' },
+        { text: "'Tilda'", cls: 'c-str' },
+        { text: '],\n  ' },
+        { text: 'responsive', cls: 'c-prop' },
+        { text: ': ' },
+        { text: 'true', cls: 'c-val' },
+        { text: ',\n  ' },
+        { text: 'speed', cls: 'c-prop' },
+        { text: ': ' },
+        { text: "'100 / 100'", cls: 'c-str' },
+        { text: ',\n  ' },
+        { text: '// От идеи до готовой ссылки', cls: 'c-com' },
+        { text: '\n  ' },
+        { text: 'launch', cls: 'c-prop' },
+        { text: ': () => ' },
+        { text: "'Готово к клиентам'", cls: 'c-str' },
+        { text: '\n};' }
+      ];
+
+      codeBodyEl.textContent = '';
+
+      let segIdx = 0;
+      let charIdx = 0;
+      let currentNode = null;
+
+      function typeCodeChar() {
+        if (segIdx >= codeSegments.length) return;
+        const seg = codeSegments[segIdx];
+
+        if (charIdx === 0) {
+          if (seg.cls) {
+            currentNode = document.createElement('span');
+            currentNode.className = seg.cls;
+            codeBodyEl.appendChild(currentNode);
+          } else {
+            currentNode = document.createTextNode('');
+            codeBodyEl.appendChild(currentNode);
+          }
+        }
+
+        const ch = seg.text[charIdx++];
+        if (currentNode.nodeType === 3) {
+          currentNode.nodeValue += ch;
+        } else {
+          currentNode.textContent += ch;
+        }
+
+        if (charIdx >= seg.text.length) {
+          segIdx++;
+          charIdx = 0;
+        }
+
+        setTimeout(typeCodeChar, ch === '\n' ? 70 : 16);
+      }
+
+      setTimeout(typeCodeChar, 160);
+    }
+
+    /* Эффекты для ПК: rAF-троттлинг + кэш размеров (ноль просадок FPS) */
+    if (prefersFinePointer && !prefersReducedMotion) {
+      /* Магнитные кнопки */
+      document.querySelectorAll('.btn-primary, .btn-accent, .btn-outline').forEach(btn => {
+        if (btn.classList.contains('submit-btn')) return;
+        let rect = null;
+        let raf = 0;
+        let lastX = 0, lastY = 0;
+
+        btn.addEventListener('mouseenter', () => {
+          rect = btn.getBoundingClientRect();
+        });
+        btn.addEventListener('mousemove', (e) => {
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (!raf) {
+            raf = requestAnimationFrame(() => {
+              raf = 0;
+              if (!rect) return;
+              const dx = ((lastX - rect.left) / rect.width - 0.5) * 12;
+              const dy = ((lastY - rect.top) / rect.height - 0.5) * 8;
+              btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0) scale(1.04)`;
+            });
+          }
+        }, { passive: true });
+        btn.addEventListener('mouseleave', () => {
+          rect = null;
+          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          btn.style.transform = '';
+        });
+      });
+
+      /* 3D-уворачивание карточки кода */
+      const codeCard = document.getElementById('interactive-code-card');
+      if (codeCard) {
+        let cardRect = null;
+        let cardRaf = 0;
+        let cx = 0, cy = 0;
+
+        codeCard.addEventListener('mouseenter', () => {
+          cardRect = codeCard.getBoundingClientRect();
+        });
+        codeCard.addEventListener('mousemove', (e) => {
+          cx = e.clientX;
+          cy = e.clientY;
+          if (!cardRaf) {
+            cardRaf = requestAnimationFrame(() => {
+              cardRaf = 0;
+              if (!cardRect) return;
+              const x = cx - cardRect.left;
+              const y = cy - cardRect.top;
+              const normX = (x / cardRect.width) - 0.5;
+              const normY = (y / cardRect.height) - 0.5;
+
+              codeCard.style.setProperty('--mx', `${x.toFixed(1)}px`);
+              codeCard.style.setProperty('--my', `${y.toFixed(1)}px`);
+              codeCard.style.transform = `translate3d(${(-normX * 16).toFixed(1)}px, ${(-normY * 12).toFixed(1)}px, 0) rotateX(${(normY * 14).toFixed(2)}deg) rotateY(${(-normX * 16).toFixed(2)}deg)`;
+            });
+          }
+        }, { passive: true });
+        codeCard.addEventListener('mouseleave', () => {
+          cardRect = null;
+          if (cardRaf) { cancelAnimationFrame(cardRaf); cardRaf = 0; }
+          codeCard.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      /* Локальное свечение строго внутри карточек и вкладок */
+      const glowSelectors = '.project-card, .service-card, .step-card, .about-card, .calc-box, .contact-card, .stack-item, .calc-opt';
+      let glowEl = null;
+      let glowRect = null;
+      let glowRaf = 0;
+      let gx = 0, gy = 0;
+
+      document.addEventListener('pointermove', (e) => {
+        const el = e.target.closest && e.target.closest(glowSelectors);
+        if (!el) {
+          glowEl = null;
+          glowRect = null;
+          return;
+        }
+        if (el !== glowEl) {
+          glowEl = el;
+          glowRect = el.getBoundingClientRect();
+        }
+        gx = e.clientX;
+        gy = e.clientY;
+        if (!glowRaf) {
+          glowRaf = requestAnimationFrame(() => {
+            glowRaf = 0;
+            if (!glowEl || !glowRect) return;
+            glowEl.style.setProperty('--mx', `${(gx - glowRect.left).toFixed(1)}px`);
+            glowEl.style.setProperty('--my', `${(gy - glowRect.top).toFixed(1)}px`);
+          });
+        }
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => { glowRect = null; glowEl = null; }, { passive: true });
+    }
+
+    /* Мобильное меню */
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    burgerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = mobileMenu.classList.toggle('open');
+      burgerBtn.classList.toggle('open', isOpen);
+      burgerBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (mobileMenu.classList.contains('open') && !headerEl.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    /* Плавное появление блоков при прокрутке */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* Подсветка активного пункта меню на ПК */
+    const byId = new Map(navLinks.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(l => l.classList.remove('is-active'));
+        const link = byId.get(e.target.id);
+        if (link) link.classList.add('is-active');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    byId.forEach((_, id) => {
+      const sec = document.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
+
+    /* Интерактивный стек в блоке "Обо мне" */
+    const stackItems = document.querySelectorAll('.stack-item');
+    const stackDetailBox = document.getElementById('stack-detail-box');
+    stackItems.forEach(item => {
+      item.addEventListener('click', () => {
+        stackItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        stackDetailBox.textContent = item.dataset.detail;
+      });
+    });
+
+    /* Фильтры и карусель портфолио */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    const prevSlideBtn = document.getElementById('prev-slide');
+    const nextSlideBtn = document.getElementById('next-slide');
+    const carouselDots = document.querySelectorAll('.carousel-dot');
+    const carouselCounter = document.getElementById('carousel-counter');
+    let carouselRaf = 0;
+
+    function getVisibleCards() {
+      return Array.from(projectCards).filter(c => c.style.display !== 'none');
+    }
+
+    function updateCarouselUI() {
+      carouselRaf = 0;
+      const visible = getVisibleCards();
+      const total = visible.length || 1;
+      const firstCard = visible[0];
+      const stepWidth = firstCard ? (firstCard.offsetWidth + 12) : (portfolioGrid.clientWidth || 1);
+      const index = Math.min(total - 1, Math.max(0, Math.round(portfolioGrid.scrollLeft / stepWidth)));
+      carouselCounter.textContent = `${index + 1} / ${total}`;
+      carouselDots.forEach((dot, i) => {
+        dot.style.display = i < total ? 'inline-block' : 'none';
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+        portfolioGrid.scrollTo({ left: 0, behavior: 'smooth' });
+        setTimeout(updateCarouselUI, 60);
+      });
+    });
+
+    portfolioGrid.addEventListener('scroll', () => {
+      if (!carouselRaf) carouselRaf = requestAnimationFrame(updateCarouselUI);
+    }, { passive: true });
+
+    prevSlideBtn.addEventListener('click', () => {
+      const step = (getVisibleCards()[0]?.offsetWidth || portfolioGrid.clientWidth) + 12;
+      portfolioGrid.scrollBy({ left: -step, behavior: 'smooth' });
+    });
+    nextSlideBtn.addEventListener('click', () => {
+      const step = (getVisibleCards()[0]?.offsetWidth || portfolioGrid.clientWidth) + 12;
+      portfolioGrid.scrollBy({ left: step, behavior: 'smooth' });
+    });
+
+    /* Мобильные вкладки этапов */
+    const stepTabBtns = document.querySelectorAll('.step-tab-btn');
+    const stepCards = document.querySelectorAll('.step-card');
+    stepTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = btn.dataset.step;
+        stepTabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        stepCards.forEach(c => {
+          c.classList.toggle('mobile-active', c.dataset.stepCard === idx);
+        });
+      });
+    });
+
+    /* Калькулятор */
+    let selectedSummary = '';
+    const calcTypeBtns = document.querySelectorAll('#calc-type .calc-opt');
+    const calcAddonBtns = document.querySelectorAll('#calc-addons .calc-opt');
+    const calcTotalEl = document.getElementById('calc-total');
+    const calcTimeEl = document.getElementById('calc-time');
+
+    function recalculate() {
+      const activeType = document.querySelector('#calc-type .calc-opt.selected');
+      let total = Number(activeType.dataset.price);
+      const days = activeType.dataset.days;
+      const parts = [activeType.dataset.name];
+
+      calcAddonBtns.forEach(btn => {
+        if (btn.classList.contains('selected')) {
+          total += Number(btn.dataset.price);
+          parts.push(btn.dataset.name);
+        }
+      });
+
+      calcTotalEl.textContent = `от ${total.toLocaleString('ru-RU')} ₽`;
+      calcTimeEl.textContent = `Срок: ${days}`;
+      calcTotalEl.classList.remove('bump');
+      requestAnimationFrame(() => calcTotalEl.classList.add('bump'));
+      return { text: parts.join(' + '), total };
+    }
+
+    calcTypeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        calcTypeBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        recalculate();
+      });
+    });
+
+    calcAddonBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('selected');
+        recalculate();
+      });
+    });
+
+    document.getElementById('apply-calc-btn').addEventListener('click', () => {
+      const res = recalculate();
+      selectedSummary = `${res.text} (от ${res.total.toLocaleString('ru-RU')} ₽)`;
+      document.getElementById('calc-badge-val').textContent = selectedSummary;
+      document.getElementById('calc-badge').classList.remove('hidden');
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('calc-badge-clear').addEventListener('click', () => {
+      selectedSummary = '';
+      document.getElementById('calc-badge').classList.add('hidden');
+    });
+
+    /* Отправка формы через российскую функцию Yandex Cloud + антиспам */
+    const contactForm = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitSpinner = document.getElementById('submit-spinner');
+    const submitText = document.getElementById('submit-text');
+    const formSuccess = document.getElementById('form-success');
+    const formError = document.getElementById('form-error');
+    const privacyConsent = document.getElementById('privacy-consent');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formSuccess.classList.add('hidden');
+      formError.classList.add('hidden');
+
+      if (!privacyConsent.checked) {
+        formError.innerHTML = '<strong>Подтвердите согласие</strong><br>Пожалуйста, поставьте галочку согласия на обработку персональных данных.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      /* Антиспам: не более 3 заявок за 60 минут с одного устройства */
+      const LIMIT_COUNT = 3;
+      const LIMIT_MINUTES = 60;
+      const now = Date.now();
+      let recent = [];
+      try {
+        recent = JSON.parse(localStorage.getItem('lead_timestamps') || '[]')
+          .filter(t => now - t < LIMIT_MINUTES * 60 * 1000);
+      } catch (_) {
+        recent = [];
+      }
+
+      if (recent.length >= LIMIT_COUNT) {
+        const waitMin = Math.max(1, Math.ceil((LIMIT_MINUTES * 60 * 1000 - (now - recent[0])) / 60000));
+        formError.innerHTML = `<strong>Слишком много заявок</strong><br>Вы уже отправили 3 заявки. Попробуйте снова через ${waitMin} мин.`;
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contact-input').value.trim();
+      const message = document.getElementById('message').value.trim() || 'Не указано';
+      const calcInfo = selectedSummary || 'Не выбран';
+
+      submitBtn.disabled = true;
+      submitSpinner.classList.remove('hidden');
+      submitText.textContent = 'Отправляем...';
+
+      try {
+        const response = await fetch(YANDEX_FUNCTION_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            'Имя': name,
+            'Контакт': contact,
+            'Калькулятор': calcInfo,
+            'Задача': message
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.ok) {
+          recent.push(Date.now());
+          try {
+            localStorage.setItem('lead_timestamps', JSON.stringify(recent));
+          } catch (_) {}
+
+          formSuccess.classList.remove('hidden');
+          contactForm.reset();
+          selectedSummary = '';
+          document.getElementById('calc-badge').classList.add('hidden');
+        } else {
+          throw new Error(data.error || 'Ошибка сервера');
+        }
+      } catch (err) {
+        formError.innerHTML = `<strong>Не удалось отправить заявку</strong><br>Причина: ${err.message}`;
+        formError.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitSpinner.classList.add('hidden');
+        submitText.textContent = 'Отправить заявку';
+      }
+    });
+
+    /* Модальное окно подробностей проектов */
+    const projectsData = {
+      dom: {
+        category: 'Сайт на коде',
+        title: 'Дом с нуля — Ремонт и отделка',
+        desc: 'Сайт для команды по ремонту и отделке частных домов с понятной подачей услуг и структурой.',
+        features: ['Чёткая презентация видов работ', 'Полная адаптация под смартфоны', 'Удобный переход к заявке'],
+        url: 'https://brawlvlad0003-hub.github.io/dom-s-nulya/'
+      },
+      hair: {
+        category: 'Бьюти-студия',
+        title: 'Студия красивых волос',
+        desc: 'Стильный сайт-визитка для бьюти-студии с акцентом на эстетику, услуги и простоту записи.',
+        features: ['Минималистичный чистый дизайн', 'Быстрая загрузка на мобильных', 'Аккуратная структура услуг'],
+        url: 'https://brawlvlad0003-hub.github.io/hair-studio/'
+      },
+      ice: {
+        category: 'Авто-услуги',
+        title: 'Ice Detailing',
+        desc: 'Современный лендинг для студии автодетейлинга с фокусом на качество работы и быструю связь.',
+        features: ['Контрастная студийная подача', 'Адаптивная вёрстка под все экраны', 'Удобная навигация по услугам'],
+        url: 'https://brawlvlad0003-hub.github.io/ice-detailing/'
+      }
+    };
+
+    const projectModal = document.getElementById('project-modal');
+    function openProjectModal(key) {
+      const p = projectsData[key];
+      if (!p) return;
+      document.getElementById('pm-cat').textContent = p.category;
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-desc').textContent = p.desc;
+      document.getElementById('pm-features').innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+      document.getElementById('pm-url').href = p.url;
+      projectModal.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    }
+
+    document.getElementById('pm-close').addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    /* Модальное окно Политики конфиденциальности */
+    const policyModal = document.getElementById('policy-modal');
+    function openPolicyModal() {
+      policyModal.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+    }
+    function closePolicyModal() {
+      policyModal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    }
+
+    document.getElementById('open-policy-inline').addEventListener('click', openPolicyModal);
+    document.getElementById('open-policy-footer').addEventListener('click', openPolicyModal);
+    document.getElementById('policy-close').addEventListener('click', closePolicyModal);
+    policyModal.addEventListener('click', (e) => {
+      if (e.target === policyModal) closePolicyModal();
+    });
+
+    /* Закрытие модалок и меню по Escape */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closePolicyModal();
+        closeMobileMenu();
+      }
+    });
+  </script>
 </body>
 </html>
