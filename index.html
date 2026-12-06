@@ -155,6 +155,7 @@ h1{font-size:clamp(42px,6vw,70px)}
 .ex p{padding-bottom:20px;color:var(--soft);font-size:15px}
 
 /* Contacts */
+.contacts-sec{padding-top:0}
 .cb{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:var(--mint);border-radius:32px;padding:clamp(28px,5vw,60px)}
 .cb-info p{margin:14px 0 20px;color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -235,9 +236,9 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
 @media(max-width:680px){
   html{scroll-padding-top:64px}
   .wrap{padding:0 16px}
-  section{padding:30px 0}
+  section{padding:32px 0}
   h2{font-size:27px}
-  .head{margin-bottom:14px;align-items:center}
+  .head{margin-bottom:16px;align-items:center}
   .lead{display:none}
 
   /* Compact Header */
@@ -263,7 +264,7 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;font-size:11px;line-height:1.25}
   .facts b{font-size:20px;margin-bottom:2px}
 
-  /* Compact 2x2 Luxury Badges instead of tall text blocks */
+  /* Compact 2x2 Luxury Badges */
   .feat-sec{padding:18px 0}
   .fg{grid-template-columns:1fr 1fr;gap:10px}
   .fc{background:rgba(255,255,255,.78);border-radius:15px;padding:12px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(63,90,77,.05)}
@@ -272,7 +273,7 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
   .fc p{display:none}
 
   /* Compact Services + Show All Toggle */
-  .tabs{margin-bottom:10px;gap:6px}
+  .tabs{margin:0 -16px 12px;padding:2px 16px 6px;gap:6px}
   .tab{padding:8px 14px;font-size:12.5px}
   .list{padding:2px 16px;border-radius:18px}
   .row{padding:13px 0;gap:12px}
@@ -284,10 +285,29 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
   .m-more-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px 0;font-size:13.5px;font-weight:600;color:var(--sage-dd);border-top:1px solid var(--line)}
   .list.expanded .m-more-btn{display:none}
 
-  /* Masters Horizontal Snap Carousel */
-  .mg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
-  .mg::-webkit-scrollbar{display:none}
-  .mc{flex:0 0 82%;scroll-snap-align:start;padding:18px;border-radius:18px;gap:14px}
+  /* ===== CENTERED HORIZONTAL CAROUSELS (Masters, Gallery, Reviews) ===== */
+  .mg,.gg,.rg{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    gap:12px;
+    margin:0 -16px;
+    padding:6px max(9vw, calc(50vw - 190px)) 16px;
+    scroll-padding-inline:max(9vw, calc(50vw - 190px));
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mg::-webkit-scrollbar,.gg::-webkit-scrollbar,.rg::-webkit-scrollbar{display:none}
+
+  /* Masters Cards Centered */
+  .mc{
+    flex:0 0 min(82vw, 380px);
+    width:min(82vw, 380px);
+    scroll-snap-align:center;
+    padding:20px;
+    border-radius:20px;
+    gap:14px;
+  }
   .mc-top{flex-direction:row;align-items:center;gap:12px}
   .mono{width:46px;height:46px;font-size:22px}
   .mc h3{font-size:23px}
@@ -299,28 +319,38 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
   .chip{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
   .m-more-days{display:inline-flex;align-items:center;background:var(--mint);color:var(--sage-dd);box-shadow:none}
 
-  /* Gallery Horizontal Snap Carousel */
-  .gg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
-  .gg::-webkit-scrollbar{display:none}
-  .gi,.gi.w{flex:0 0 76%;scroll-snap-align:start;aspect-ratio:4/3;border-radius:18px}
-  .gi i{padding:24px 14px 11px;font-size:12.5px}
+  /* Gallery Cards Centered */
+  .gi,.gi.w{
+    flex:0 0 min(82vw, 380px);
+    width:min(82vw, 380px);
+    scroll-snap-align:center;
+    aspect-ratio:4/3;
+    border-radius:20px;
+    box-shadow:0 10px 26px rgba(63,90,77,.1);
+  }
+  .gi i{padding:26px 16px 12px;font-size:13px}
 
-  /* Reviews Compact Horizontal Carousel */
+  /* Reviews Cards Centered */
   .m-rate{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--sage-dd);background:#fff;padding:5px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(63,90,77,.06)}
   .m-rate span{color:var(--gold)}
-  .rg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
-  .rg::-webkit-scrollbar{display:none}
-  .rc{flex:0 0 82%;scroll-snap-align:start;padding:18px;border-radius:18px;gap:12px}
+  .rc{
+    flex:0 0 min(82vw, 380px);
+    width:min(82vw, 380px);
+    scroll-snap-align:center;
+    padding:20px;
+    border-radius:20px;
+    gap:14px;
+  }
   .st{font-size:12px;letter-spacing:2px}
-  .rc p{font-size:17px;line-height:1.35;margin-top:6px}
+  .rc p{font-size:17.5px;line-height:1.38;margin-top:6px}
   .rc footer{font-size:12px}
 
-  /* Hide redundant FAQ on mobile (key facts already on screen) */
+  /* Hide redundant FAQ on mobile */
   .faq-sec{display:none}
 
-  /* Compact Unified Contacts Card */
-  .contacts-sec{padding:26px 0 22px}
-  .cb{padding:20px 18px;border-radius:22px;gap:16px}
+  /* Contacts Card — чёткий визуальный отступ от секции Отзывов */
+  .contacts-sec{padding:42px 0 26px}
+  .cb{padding:22px 20px;border-radius:22px;gap:16px;box-shadow:0 10px 28px rgba(63,90,77,.07)}
   .cb-info h2{font-size:26px}
   .cb-info p{margin:8px 0 12px;font-size:13px;line-height:1.45}
   .tags{gap:6px}
@@ -330,7 +360,7 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
   .cta .btn{min-height:46px;font-size:14.5px}
 
   /* Compact Footer */
-  footer.f{padding:14px 0 calc(20px + env(safe-area-inset-bottom,0px));font-size:11.5px;text-align:center}
+  footer.f{padding:12px 0 calc(20px + env(safe-area-inset-bottom,0px));font-size:11.5px;text-align:center}
   footer.f .wrap{justify-content:center}
   .f-sub{display:none}
 
@@ -463,11 +493,11 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
           <p class="lead">Нажмите на свободное окно, чтобы записаться к выбранному мастеру в пару касаний.</p>
         </div>
       </div>
-      <div class="mg" id="mg"></div>
+      <div class="mg rv" id="mg"></div>
     </div>
   </section>
 
-  <!-- GALLERY (статичный HTML + eager-загрузка для мгновенного отображения) -->
+  <!-- GALLERY -->
   <section id="gallery">
     <div class="wrap">
       <div class="head rv">
@@ -542,7 +572,7 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
     </div>
   </section>
 
-  <!-- FAQ (только на широких экранах, чтобы не удлинять мобильную версию) -->
+  <!-- FAQ (только для широких экранов) -->
   <section class="faq-sec">
     <div class="wrap fq rv">
       <h2>Частые вопросы</h2>
@@ -554,7 +584,7 @@ input:focus{outline:2px solid var(--sage);border-color:transparent}
   </section>
 
   <!-- CONTACTS -->
-  <section id="contacts" class="contacts-sec" style="padding-top:0">
+  <section id="contacts" class="contacts-sec">
     <div class="wrap">
       <div class="cb rv">
         <div class="cb-info">
@@ -700,7 +730,7 @@ $("list").onclick=e=>{
 
 /* Masters */
 $("mg").innerHTML=M.map(m=>
-  `<article class="mc rv">`+
+  `<article class="mc">`+
   `<div class="mc-top"><div class="mono">${m.name[0]}</div><div><h3>${m.name}</h3><div class="role">${m.role}</div></div></div>`+
   `<p class="bio">${m.bio}</p>`+
   `<div>`+
